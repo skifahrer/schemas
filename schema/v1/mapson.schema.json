@@ -671,10 +671,19 @@
           "required": ["shown"],
           "description": "The answer is a weather station network (LWD Tirol's GeoJSON, whoever publishes it): each point is a station, labelled and coloured by what it shows.",
           "properties": {
-            "shown": { "type": "string", "enum": ["snowDepth", "airTemperature", "newSnow", "precipitation", "wind", "humidity"], "description": "The value each station is labelled and coloured by." }
+            "shown": { "type": "string", "enum": ["snowDepth", "airTemperature", "newSnow", "precipitation", "wind", "humidity"], "description": "The value each station is labelled and coloured by." },
+            "weekSeries": { "$ref": "#/$defs/stationAddress", "description": "The address of a station's last 7 days as SMET, a template of its `{id}` or `{plot}`." },
+            "yearSeries": { "$ref": "#/$defs/stationAddress", "description": "The address of a station's last 365 days as SMET, a template of its `{id}` or `{plot}`." },
+            "pictures": { "allOf": [{ "$ref": "#/$defs/stationAddress" }, { "pattern": "\\{span\\}" }], "description": "The address of the service's own chart of a station, a template of its `{id}` or `{plot}` and the `{span}`: `tag`, `dreitage`, `woche`, `monat` or `winter`." }
           }
         }
       }
+    },
+
+    "stationAddress": {
+      "type": "string",
+      "pattern": "^https?://.*\\{(id|plot)\\}",
+      "description": "An http or https address naming the station by `{id}` or `{plot}`."
     },
 
     "apiPointRule": {
