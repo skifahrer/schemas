@@ -255,9 +255,27 @@ and one or more `sections`, each a title above blocks.
 - `details` absent: the layer's default layout. `actions` absent: the app's default buttons;
   `"items": []`: none. A `header` key left out keeps the app's own.
 - `{key}` is the point's value; a bare key with no braces is the whole value.
-- Block kinds: `connectionCard`, `rows`, `button`, `text`, `image`, and `app`, the reader's own
-  parts of the sheet (`place`, `nearby`, `shape`, `pictures`, `group`, `contact`, `wikipedia`,
-  `allTags`), each at most once. Sections hold 10 other blocks at most, all together.
+- Block kinds: `connectionCard`, `weatherCard`, `rows`, `button`, `text`, `image`, and `app`,
+  the reader's own parts of the sheet (`place`, `nearby`, `shape`, `pictures`, `group`,
+  `contact`, `wikipedia`, `allTags`), each at most once. Sections hold 10 other blocks at most, all together.
+- **The weather card** shows a station's values, or any point's that carry weather. Each of
+  its `values` names a quantity, the key it is read from (a key or a template) and the unit that
+  key is in, so a reader converts Kelvin or m/s to its own units; without `unit`, the quantity's
+  usual one. `timeKey` says when they were measured and `oldAfterMinutes` (180) when they are
+  old. `charts` is `series`, `service` or `none` (the default). A value the point lacks drops
+  its tile; with none left the card hides. A reader skips a quantity it does not know.
+
+  ```jsonc
+  { "kind": "weatherCard", "timeKey": "date", "oldAfterMinutes": 180, "charts": "series",
+    "values": [ { "quantity": "airTemperature", "key": "LT", "unit": "°C" },
+                { "quantity": "snowDepth", "key": "HS", "unit": "cm" },
+                { "quantity": "snowChange24h", "key": "HSD24" },
+                { "quantity": "windSpeed", "key": "wind_speed", "unit": "m/s" } ] }
+  ```
+- **A weather station network.** `apiReading.stations` says the API answers with a network of
+  stations in LWD Tirol's GeoJSON format, whoever publishes it, and `shown` what each station is
+  labelled and coloured by: `snowDepth`, `airTemperature`, `newSnow`, `precipitation`, `wind`
+  or `humidity`.
 - A custom button sits where it is written: in `actions.items`, or as a `button` block.
 - **A button's kind of link is the author's, never the data's.** `link` writes its scheme
   (`https`, `http`, `mailto`, `sms`, another app's) in the template; a reader refuses a scheme

@@ -1,0 +1,65 @@
+{
+  "id": "030137E7-53C8-4A45-957B-EA1B64AC94CB",
+  "name": "Weather API",
+  "isBuiltIn": false,
+  "drawsRegions": false,
+  "isOnlineOnly": true,
+  "stack": [
+    {
+      "id": "D563EB1C-1096-487A-A992-E8DA8DC99399",
+      "name": "Weather API",
+      "symbol": "tram.fill",
+      "role": "base",
+      "opacity": 1,
+      "isEnabled": true,
+      "source": {
+        "url": {
+          "template": "https://api.example/stations",
+          "maxZoom": 18,
+          "format": "api",
+          "attribution": ""
+        }
+      },
+      "apiReading": {
+        "itemsPath": "",
+        "spelling": "decimal",
+        "latitudeKey": "lat",
+        "longitudeKey": "lon",
+        "positionKey": "",
+        "shownKeys": []
+      },
+      "details": {
+        "sections": [
+          {
+            "id": "5B0C7A52-3C1E-4B8E-9F2A-1D6E8C4B7A10",
+            "title": "Now",
+            "blocks": [
+              {
+                "kind": "weatherCard",
+                "timeKey": "{observed}",
+                "charts": "none",
+                "values": [
+                  {
+                    "quantity": "airTemperature",
+                    "key": "temp_k",
+                    "unit": "K"
+                  },
+                  {
+                    "quantity": "windSpeed",
+                    "key": "wind_speed",
+                    "unit": "m/s"
+                  },
+                  {
+                    "quantity": "relativeHumidity",
+                    "key": "{humidity}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "styles": []
+}

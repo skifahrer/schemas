@@ -665,7 +665,15 @@
         "detailRows": { "type": "array", "items": { "$ref": "#/$defs/detailRow" }, "description": "Legacy: the Details rows, read as the default layout when the layer has no `details`." },
         "connectionCard": { "$ref": "#/$defs/connectionCard", "description": "Legacy: the connection card, read as the default layout when the layer has no `details`." },
         "refreshSeconds": { "type": "integer", "minimum": 0 },
-        "cookies": { "$ref": "#/$defs/cookiePreflight" }
+        "cookies": { "$ref": "#/$defs/cookiePreflight" },
+        "stations": {
+          "type": "object",
+          "required": ["shown"],
+          "description": "The answer is a weather station network (LWD Tirol's GeoJSON, whoever publishes it): each point is a station, labelled and coloured by what it shows.",
+          "properties": {
+            "shown": { "type": "string", "enum": ["snowDepth", "airTemperature", "newSnow", "precipitation", "wind", "humidity"], "description": "The value each station is labelled and coloured by." }
+          }
+        }
       }
     },
 
@@ -774,11 +782,12 @@
       "required": ["kind"],
       "description": "One block of a section. A reader skips a `kind` it does not know and keeps it through a save.",
       "properties": {
-        "kind": { "type": "string", "description": "Known: `connectionCard`, `rows`, `button`, `text`, `image`, `app`." },
+        "kind": { "type": "string", "description": "Known: `connectionCard`, `weatherCard`, `rows`, `button`, `text`, `image`, `app`." },
         "id": { "$ref": "#/$defs/uuid" }
       },
       "allOf": [
         { "if": { "properties": { "kind": { "const": "connectionCard" } } }, "then": { "$ref": "#/$defs/connectionCard" } },
+        { "if": { "properties": { "kind": { "const": "weatherCard" } } }, "then": { "$ref": "#/$defs/weatherCard" } },
         { "if": { "properties": { "kind": { "const": "rows" } } }, "then": { "$ref": "#/$defs/detailRows" } },
         { "if": { "properties": { "kind": { "const": "button" } } },
           "then": { "required": ["button"], "properties": { "button": { "$ref": "#/$defs/detailButton" } } } },
@@ -824,6 +833,30 @@
         "operatorKey": { "type": "string" },
         "updatedKey": { "type": "string", "description": "When the answer was last updated." },
         "liveSeconds": { "type": "integer", "minimum": 0, "description": "An answer older than this is no longer live. Absent: twice the layer's refresh." }
+      }
+    },
+    "weatherCard": {
+      "type": "object",
+      "description": "A weather station's values, or any point's that carry weather. A value the point lacks drops its tile, and a card with nothing left hides.",
+      "properties": {
+        "values": { "type": "array", "items": { "$ref": "#/$defs/weatherCardValue" } },
+        "timeKey": { "type": "string", "description": "When the values were measured: a key of the point or a template." },
+        "oldAfterMinutes": { "type": "integer", "minimum": 1, "description": "Values older than this are shown as old. Absent: 180." },
+        "charts": { "type": "string", "enum": ["series", "service", "none"], "description": "Under the card: the station's series, the service's pictures, or none. Absent: `none`." }
+      }
+    },
+    "weatherCardValue": {
+      "type": "object",
+      "required": ["quantity", "key"],
+      "description": "One quantity, read from a key of the point and converted from the unit it is in to the reader's.",
+      "properties": {
+        "quantity": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*$",
+          "description": "Known: `airTemperature`, `airTemperatureHigh`, `airTemperatureLow`, `dewPoint`, `relativeHumidity`, `airPressure`, `snowDepth`, `snowChange<hours>h`, `precipitation<hours>h`, `windSpeed`, `windGust`, `windDirection`, `radiationIn`, `radiationReflected`, `snowSurfaceTemperature`, `snowTemperature<depth>cm`. A reader skips one it does not know and keeps it through a save."
+        },
+        "key": { "type": "string", "minLength": 1, "description": "A key, `LT`, or a template, `{temp}`." },
+        "unit": { "type": "string", "description": "The unit the key is in: `°C`, `K`, `%`, `1`, `hPa`, `Pa`, `cm`, `m`, `mm`, `km/h`, `m/s`, `°`, `W/m²`. Absent: the quantity's usual one." }
       }
     },
     "detailButton": {
