@@ -275,7 +275,17 @@ and one or more `sections`, each a title above blocks.
 - **A weather station network.** `apiReading.stations` says the API answers with a network of
   stations in LWD Tirol's GeoJSON format, whoever publishes it, and `shown` what each station is
   labelled and coloured by: `snowDepth`, `airTemperature`, `newSnow`, `precipitation`, `wind`
-  or `humidity`.
+  or `humidity`. `weekSeries` and `yearSeries` are where a station's last 7 and 365 days are,
+  as SMET, and `pictures` the service's own charts: http or https templates of the station's
+  `{id}` or `{plot}`, `pictures` also of the `{span}` (`tag`, `dreitage`, `woche`, `monat`,
+  `winter`). Without them a weather card draws no charts of that kind.
+
+  ```jsonc
+  "stations": { "shown": "snowDepth",
+    "weekSeries": "https://wiski.tirol.gv.at/lawine/grafiken/smet/woche/{id}.smet.gz",
+    "yearSeries": "https://wiski.tirol.gv.at/lawine/grafiken/smet/winter/{id}.smet.gz",
+    "pictures": "https://wiski.tirol.gv.at/lawine/grafiken/1100/standard/{span}/{plot}.png" }
+  ```
 - A custom button sits where it is written: in `actions.items`, or as a `button` block.
 - **A button's kind of link is the author's, never the data's.** `link` writes its scheme
   (`https`, `http`, `mailto`, `sms`, another app's) in the template; a reader refuses a scheme

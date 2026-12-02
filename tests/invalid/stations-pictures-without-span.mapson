@@ -1,0 +1,101 @@
+{
+  "id": "030137E7-53C8-4A45-957B-EA1B64AC94CB",
+  "name": "Weather stations with series",
+  "isBuiltIn": false,
+  "drawsRegions": false,
+  "isOnlineOnly": true,
+  "stack": [
+    {
+      "id": "D563EB1C-1096-487A-A992-E8DA8DC99399",
+      "name": "Weather stations with series",
+      "symbol": "tram.fill",
+      "role": "base",
+      "opacity": 1,
+      "isEnabled": true,
+      "source": {
+        "url": {
+          "template": "https://wiski.tirol.gv.at/lawine/produkte/ogd.geojson",
+          "maxZoom": 18,
+          "format": "api",
+          "attribution": ""
+        }
+      },
+      "apiReading": {
+        "itemsPath": "",
+        "spelling": "decimal",
+        "latitudeKey": "lat",
+        "longitudeKey": "lon",
+        "positionKey": "",
+        "shownKeys": [],
+        "nameKey": "riki_name",
+        "colourKey": "riki_color",
+        "refreshSeconds": 300,
+        "stations": {
+          "shown": "snowDepth",
+          "weekSeries": "https://wiski.tirol.gv.at/lawine/grafiken/smet/woche/{id}.smet.gz",
+          "yearSeries": "https://wiski.tirol.gv.at/lawine/grafiken/smet/winter/{id}.smet.gz",
+          "pictures": "https://wiski.tirol.gv.at/lawine/grafiken/1100/standard/woche/{plot}.png"
+        }
+      },
+      "details": {
+        "sections": [
+          {
+            "id": "5B0C7A52-3C1E-4B8E-9F2A-1D6E8C4B7A10",
+            "title": "Now",
+            "blocks": [
+              {
+                "kind": "weatherCard",
+                "timeKey": "date",
+                "oldAfterMinutes": 180,
+                "charts": "series",
+                "values": [
+                  {
+                    "quantity": "airTemperature",
+                    "key": "LT",
+                    "unit": "°C"
+                  },
+                  {
+                    "quantity": "airTemperatureHigh",
+                    "key": "LT_MAX"
+                  },
+                  {
+                    "quantity": "snowDepth",
+                    "key": "HS",
+                    "unit": "cm"
+                  },
+                  {
+                    "quantity": "snowChange24h",
+                    "key": "HSD24"
+                  },
+                  {
+                    "quantity": "precipitation24h",
+                    "key": "N24"
+                  },
+                  {
+                    "quantity": "windSpeed",
+                    "key": "WG",
+                    "unit": "km/h"
+                  },
+                  {
+                    "quantity": "windDirection",
+                    "key": "WR"
+                  },
+                  {
+                    "quantity": "snowTemperature20cm",
+                    "key": "TS20"
+                  },
+                  {
+                    "quantity": "cloudCover",
+                    "key": "CC",
+                    "unit": "%"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "styles": []
+}
