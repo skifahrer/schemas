@@ -1,0 +1,145 @@
+{
+  "id": "7D2A9C41-5E83-4B16-A0F7-1C3E5B7D9F24",
+  "name": "Details picture sources",
+  "isBuiltIn": false,
+  "drawsRegions": false,
+  "isOnlineOnly": true,
+  "stack": [
+    {
+      "id": "3E8F1A62-9B4D-4C75-8E20-6A1B3C5D7E91",
+      "name": "Details picture sources",
+      "symbol": "tram.fill",
+      "role": "base",
+      "opacity": 1,
+      "isEnabled": true,
+      "source": {
+        "url": {
+          "template": "https://api.example/vehicles",
+          "maxZoom": 18,
+          "format": "api",
+          "attribution": ""
+        }
+      },
+      "apiReading": {
+        "itemsPath": "",
+        "spelling": "decimal",
+        "latitudeKey": "lat",
+        "longitudeKey": "lon",
+        "positionKey": "",
+        "shownKeys": [
+          "line"
+        ]
+      },
+      "details": {
+        "sections": [
+          {
+            "id": "B0000003-4C2D-4E5F-8A6B-7C8D9E0F1A2B",
+            "blocks": [
+              {
+                "kind": "image",
+                "value": "{photo_url}",
+                "look": "wide",
+                "picture": {
+                  "asset": "tram"
+                }
+              },
+              {
+                "kind": "image",
+                "value": "{photo_url}",
+                "look": "icon",
+                "picture": {
+                  "byValue": {
+                    "key": "vehicle_type",
+                    "map": {
+                      "tram": "tram",
+                      "bus": "bus"
+                    },
+                    "otherwise": "bus"
+                  }
+                },
+                "showWhen": {
+                  "mode": "show",
+                  "match": "any",
+                  "rules": [
+                    {
+                      "key": "delay",
+                      "op": "greaterThan",
+                      "value": "0"
+                    },
+                    {
+                      "key": "line",
+                      "op": "startsWith",
+                      "value": "N"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "image",
+                "value": "https://example.org/stops/{stop_id}.jpg",
+                "look": "wide",
+                "picture": {
+                  "fromData": {
+                    "otherwise": "logo-arriva"
+                  }
+                }
+              },
+              {
+                "kind": "image",
+                "picture": {
+                  "fromData": {}
+                }
+              },
+              {
+                "kind": "image",
+                "picture": {
+                  "byValue": {
+                    "key": "vehicle_type",
+                    "map": {}
+                  }
+                }
+              },
+              {
+                "kind": "image",
+                "value": "{photo_url}"
+              },
+              {
+                "kind": "image",
+                "picture": {
+                  "asset": "stop-photo"
+                },
+                "look": "wide"
+              }
+            ]
+          }
+        ]
+      },
+      "assets": [
+        {
+          "name": "tram",
+          "file": "assets/tram.png",
+          "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+          "bytes": 6144,
+          "width": 96,
+          "height": 96
+        },
+        {
+          "name": "logo-arriva",
+          "url": "https://example.org/img/arriva.png",
+          "offline": true
+        },
+        {
+          "name": "stop-photo",
+          "url": "https://example.org/stops/{stop_id}.jpg"
+        },
+        {
+          "name": "bus",
+          "file": "assets/bus.svg",
+          "sha256": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae",
+          "bytes": 1288
+        }
+      ]
+    }
+  ],
+  "styles": []
+}

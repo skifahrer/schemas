@@ -348,6 +348,11 @@
         "connectivity": { "$ref": "#/$defs/layerConnectivity" },
         "apiReading": { "$ref": "#/$defs/apiReading" },
         "details": { "$ref": "#/$defs/layerDetails" },
+        "assets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/layerAsset" },
+          "description": "The pictures this layer carries, which an image block's `picture` chooses from. Names are unique in the layer; JSON Schema cannot say so, so a reader checks it and keeps the first of a repeated name."
+        },
         "esriDetailRows": { "type": "array", "items": { "$ref": "#/$defs/detailRow" }, "description": "Legacy: an Esri layer's Details rows, read as the default layout when `details` is absent." },
         "drawsLive": { "type": "boolean" },
         "answersServerQueries": { "type": "boolean" },
@@ -792,7 +797,8 @@
       "description": "One block of a section. A reader skips a `kind` it does not know and keeps it through a save.",
       "properties": {
         "kind": { "type": "string", "description": "Known: `connectionCard`, `weatherCard`, `rows`, `button`, `text`, `image`, `app`." },
-        "id": { "$ref": "#/$defs/uuid" }
+        "id": { "$ref": "#/$defs/uuid" },
+        "showWhen": { "$ref": "#/$defs/detailShowWhen" }
       },
       "allOf": [
         { "if": { "properties": { "kind": { "const": "connectionCard" } } }, "then": { "$ref": "#/$defs/connectionCard" } },
@@ -879,7 +885,89 @@
         "symbol": { "type": "string", "description": "SF Symbol name." },
         "look": { "type": "string", "enum": ["filled", "tinted", "outline"] },
         "action": { "$ref": "#/$defs/detailButtonAction" },
-        "hidesWhenKeyEmpty": { "type": "boolean" }
+        "hidesWhenKeyEmpty": { "type": "boolean" },
+        "showWhen": { "$ref": "#/$defs/detailShowWhen" }
+      }
+    },
+    "detailShowWhen": {
+      "type": "object",
+      "required": ["mode", "rules"],
+      "description": "Shows or hides a block or button by the point's keys. Absent: always shown. `mode` `show`: shown when the rules hold; `hide`: hidden when they hold. `match` `all` (the default) needs every rule, `any` one. A rule on a missing key sees an empty value.",
+      "properties": {
+        "mode": { "type": "string", "enum": ["show", "hide"] },
+        "match": { "type": "string", "enum": ["all", "any"] },
+        "rules": { "type": "array", "items": { "$ref": "#/$defs/detailRule" } }
+      }
+    },
+    "detailRule": {
+      "type": "object",
+      "required": ["key", "op"],
+      "description": "One test of a point's key.",
+      "properties": {
+        "key": { "type": "string", "minLength": 1 },
+        "op": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Known: `is`, `isNot`, `contains`, `startsWith`, `greaterThan`, `lessThan`, `hasValue`, `isEmpty`. Not an enum: a reader treats one it does not know as false and keeps it through a save, so a newer layout hides its block on an older app."
+        },
+        "value": {
+          "type": "string",
+          "description": "What the key is compared with; left out for `hasValue` and `isEmpty`. Numbers compare as numbers, yes/no as booleans, the rest as text without regard to case."
+        }
+      }
+    },
+    "sha256Hex": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "assetName": { "type": "string", "pattern": "^[a-z0-9-]{1,40}$" },
+    "layerAsset": {
+      "type": "object",
+      "required": ["name"],
+      "description": "A picture of the layer: a file in its folder, or a link.",
+      "properties": {
+        "name": { "$ref": "#/$defs/assetName", "description": "`asset:<name>` names it in a picture template." },
+        "file": { "type": "string", "pattern": "^assets/[^/\\\\]+$", "description": "The picture in the layer's folder." },
+        "sha256": { "$ref": "#/$defs/sha256Hex", "description": "Of the file's bytes." },
+        "bytes": { "type": "integer", "minimum": 1, "maximum": 2097152, "description": "The file's size, 2 MB at most." },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "url": { "type": "string", "pattern": "^https://.+", "description": "An `https` address, which may hold `{keys}`." },
+        "offline": { "type": "boolean", "description": "A link without keys: its picture is saved with the layer when it downloads." }
+      },
+      "oneOf": [
+        { "required": ["file", "sha256", "bytes"], "not": { "required": ["url"] } },
+        { "required": ["url"], "not": { "required": ["file"] } }
+      ]
+    },
+    "detailPicture": {
+      "type": "object",
+      "description": "Where an image block's picture comes from: exactly one of `asset`, `byValue`, `fromData`.",
+      "oneOf": [
+        { "required": ["asset"] },
+        { "required": ["byValue"] },
+        { "required": ["fromData"] }
+      ],
+      "properties": {
+        "asset": { "$ref": "#/$defs/assetName", "description": "One of the layer's assets." },
+        "byValue": {
+          "type": "object",
+          "required": ["key", "map"],
+          "description": "A key's value picks an asset.",
+          "properties": {
+            "key": { "type": "string", "minLength": 1 },
+            "map": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/assetName" },
+              "description": "Value (compared without regard to case) to asset name."
+            },
+            "otherwise": { "$ref": "#/$defs/assetName", "description": "Used when no value matches." }
+          }
+        },
+        "fromData": {
+          "type": "object",
+          "description": "The block's `value`, a key or an address template.",
+          "properties": {
+            "otherwise": { "$ref": "#/$defs/assetName", "description": "Used when the picture does not load." }
+          }
+        }
       }
     },
     "detailButtonAction": {
@@ -912,9 +1000,11 @@
     },
     "detailImage": {
       "type": "object",
-      "required": ["value"],
+      "anyOf": [{ "required": ["value"] }, { "required": ["picture"] }],
       "properties": {
-        "value": { "type": "string", "description": "A key holding a picture or its `https` address, or an address template." }
+        "value": { "type": "string", "description": "A key holding a picture or its `https` address, or an address template. A writer keeps it written for older readers whenever it can say something." },
+        "picture": { "$ref": "#/$defs/detailPicture" },
+        "look": { "type": "string", "enum": ["icon", "wide"] }
       }
     },
     "detailAppPart": {
