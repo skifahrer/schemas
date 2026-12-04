@@ -23,7 +23,7 @@
       "properties": {
         "path": {
           "$ref": "#/$defs/path",
-          "description": "A path in the mapspack: `map.mapson`, `package.json`, a `.pmtiles` or `files/<file>`."
+          "description": "A path in the mapspack: `map.mapson`, `package.json`, a `.pmtiles` or `files/<file>` or `assets/<layerID>/<file>`."
         },
         "size": { "type": "integer", "minimum": 0, "description": "Bytes once unpacked." },
         "compressedSize": { "type": "integer", "minimum": 0, "description": "Bytes in the payload." },

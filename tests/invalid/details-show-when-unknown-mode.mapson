@@ -1,0 +1,60 @@
+{
+  "id": "7D2A9C41-5E83-4B16-A0F7-1C3E5B7D9F24",
+  "name": "Details show when, unknown mode",
+  "isBuiltIn": false,
+  "drawsRegions": false,
+  "isOnlineOnly": true,
+  "stack": [
+    {
+      "id": "3E8F1A62-9B4D-4C75-8E20-6A1B3C5D7E91",
+      "name": "Details show when, unknown mode",
+      "symbol": "tram.fill",
+      "role": "base",
+      "opacity": 1,
+      "isEnabled": true,
+      "source": {
+        "url": {
+          "template": "https://api.example/vehicles",
+          "maxZoom": 18,
+          "format": "api",
+          "attribution": ""
+        }
+      },
+      "apiReading": {
+        "itemsPath": "",
+        "spelling": "decimal",
+        "latitudeKey": "lat",
+        "longitudeKey": "lon",
+        "positionKey": "",
+        "shownKeys": [
+          "line"
+        ]
+      },
+      "details": {
+        "sections": [
+          {
+            "id": "B0000005-4C2D-4E5F-8A6B-7C8D9E0F1A2B",
+            "blocks": [
+              {
+                "kind": "text",
+                "value": "{tooltip}",
+                "showWhen": {
+                  "mode": "sometimes",
+                  "match": "all",
+                  "rules": [
+                    {
+                      "key": "a",
+                      "op": "is",
+                      "value": "1"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "styles": []
+}

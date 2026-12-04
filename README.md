@@ -309,6 +309,50 @@ and one or more `sections`, each a title above blocks.
   itself: `layerFeatureDownload`, `layerTileDownload`, `layerFeatureRequest`,
   `layerTileRequest` and `detailPictures`; a reader keeps a name it does not know.
 
+### Rules and pictures in a layout
+
+Both are optional, so a file without them reads as before.
+
+```jsonc
+"assets": [
+  { "name": "tram", "file": "assets/tram.png", "sha256": "9f86…", "bytes": 6144,
+    "width": 96, "height": 96 },
+  { "name": "logo-arriva", "url": "https://example.org/img/arriva.png", "offline": true },
+  { "name": "stop-photo", "url": "https://example.org/stops/{stop_id}.jpg" }
+],
+"details": { "sections": [ { "id": "…", "blocks": [
+  { "kind": "image", "value": "{photo_url}", "look": "wide",
+    "picture": { "byValue": { "key": "vehicle_type",
+                              "map": { "tram": "tram", "bus": "bus" }, "otherwise": "bus" } },
+    "showWhen": { "mode": "show", "match": "any", "rules": [
+      { "key": "delay", "op": "greaterThan", "value": "0" },
+      { "key": "line", "op": "startsWith", "value": "N" } ] } }
+] } ] }
+```
+
+- **`showWhen`** sits on every block and on a custom button (in `actions.items` or as a `button`
+  block). Absent: always shown. `mode` is `show` (shown when the rules hold) or `hide` (hidden
+  when they hold); `match` is `all` (the default) or `any`; `rules` may be empty.
+- **A rule** is a `key`, an `op` and a `value`: `op` is `is`, `isNot`, `contains`, `startsWith`,
+  `greaterThan`, `lessThan`, `hasValue` or `isEmpty`, the last two without a `value`. Numbers
+  compare as numbers, yes/no as booleans, the rest as text without regard to case; a missing key
+  is empty.
+- **`op` is not an enum.** A reader treats an `op` it does not know as false and keeps it
+  through a save, so a newer layout hides the block on an older app instead of showing it. An
+  unknown `mode` or `match` is invalid.
+- **`assets`** are a layer's pictures, named `[a-z0-9-]{1,40}`, each exactly one of a **file**
+  (`file` under `assets/`, with `sha256` and `bytes`, 2 MB at most; `width` and `height` when
+  known) or a **link** (`url`, `https`, which may hold `{keys}`; `offline: true` saves a
+  key-free link's picture with the layer when it downloads). Names are unique in the layer: JSON
+  Schema cannot say so, so the reader checks it and keeps the first of a repeated name.
+- **`picture`** on an `image` block is exactly one of `asset` (a name), `byValue` (`key`, `map`
+  from a value to an asset name, `otherwise`) or `fromData` (the block's `value`, with
+  `otherwise` when it does not load). `look` is `icon` or `wide`. `value` stays written for older
+  readers whenever it can say something; an `image` block needs `value` or `picture`.
+- `asset:<name>` names an asset wherever a picture template is read.
+- A mapspack lists a layer's asset files among its `files` as `assets/<layerID>/<file>`, and a
+  reader puts each back as the layer's `assets/<file>`.
+
 ### Several maps
 
 A file with `maps` is a collection. Each entry is a whole map, exactly as it would be written
@@ -437,6 +481,7 @@ map.mapson          the maps, a mapson
 package.json        which file belongs to which layer
 <layer>.pmtiles     one per tile store, named after the layer that first reads it
 files/<name>        files the layers read
+assets/<layerID>/<name>  the pictures a layer's `assets` hold as files
 regions/<region>/<piece>/  Riki Maps region pieces, as their download unpacks them
 ```
 
@@ -454,6 +499,7 @@ regions/<region>/<piece>/  Riki Maps region pieces, as their download unpacks th
 - `layerID` is a layer's `id` in any map of `map.mapson`.
 - Layers that read the same store, in one map or across maps, name the same `tiles`.
 - Every path `package.json` names must be in the mapspack.
+- A layer's asset files (`assets/` in its mapson) sit under `assets/<layerID>/`.
 - `regions` lists Riki Maps region pieces the maps' built-in layers draw. A `box` means the piece was
   cut to it and holds only part of the region; a reader may offer the whole region later.
 - A reader refuses a `version` newer than it knows.

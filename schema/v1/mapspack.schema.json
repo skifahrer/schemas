@@ -62,8 +62,8 @@
         },
         "files": {
           "type": "array",
-          "items": { "type": "string", "pattern": "^files/[^/\\\\]+$" },
-          "description": "Files the layer reads (GPX, GeoJSON, MBTiles…), under `files/`. May be empty."
+          "items": { "type": "string", "pattern": "^(files/[^/\\\\]+|assets/[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}/[^/\\\\]+)$" },
+          "description": "Files the layer reads (GPX, GeoJSON, MBTiles…), under `files/`, and its asset files, under `assets/<layerID>/`. May be empty."
         }
       }
     }

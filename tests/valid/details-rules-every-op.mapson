@@ -1,0 +1,306 @@
+{
+  "id": "7D2A9C41-5E83-4B16-A0F7-1C3E5B7D9F24",
+  "name": "Details rules, every operator",
+  "isBuiltIn": false,
+  "drawsRegions": false,
+  "isOnlineOnly": true,
+  "stack": [
+    {
+      "id": "3E8F1A62-9B4D-4C75-8E20-6A1B3C5D7E91",
+      "name": "Details rules, every operator",
+      "symbol": "tram.fill",
+      "role": "base",
+      "opacity": 1,
+      "isEnabled": true,
+      "source": {
+        "url": {
+          "template": "https://api.example/vehicles",
+          "maxZoom": 18,
+          "format": "api",
+          "attribution": ""
+        }
+      },
+      "apiReading": {
+        "itemsPath": "",
+        "spelling": "decimal",
+        "latitudeKey": "lat",
+        "longitudeKey": "lon",
+        "positionKey": "",
+        "shownKeys": [
+          "line"
+        ]
+      },
+      "details": {
+        "sections": [
+          {
+            "id": "B0000001-4C2D-4E5F-8A6B-7C8D9E0F1A2B",
+            "blocks": [
+              {
+                "kind": "text",
+                "value": "{tooltip}",
+                "showWhen": {
+                  "mode": "show",
+                  "match": "all",
+                  "rules": [
+                    {
+                      "key": "line",
+                      "op": "is",
+                      "value": "N1"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "text",
+                "value": "{tooltip}",
+                "showWhen": {
+                  "mode": "show",
+                  "match": "all",
+                  "rules": [
+                    {
+                      "key": "line",
+                      "op": "isNot",
+                      "value": "N1"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "text",
+                "value": "{tooltip}",
+                "showWhen": {
+                  "mode": "show",
+                  "match": "all",
+                  "rules": [
+                    {
+                      "key": "note",
+                      "op": "contains",
+                      "value": "delay"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "text",
+                "value": "{tooltip}",
+                "showWhen": {
+                  "mode": "show",
+                  "match": "all",
+                  "rules": [
+                    {
+                      "key": "line",
+                      "op": "startsWith",
+                      "value": "N"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "text",
+                "value": "{tooltip}",
+                "showWhen": {
+                  "mode": "show",
+                  "match": "all",
+                  "rules": [
+                    {
+                      "key": "delay",
+                      "op": "greaterThan",
+                      "value": "0"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "text",
+                "value": "{tooltip}",
+                "showWhen": {
+                  "mode": "show",
+                  "match": "all",
+                  "rules": [
+                    {
+                      "key": "delay",
+                      "op": "lessThan",
+                      "value": "5.5"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "text",
+                "value": "{tooltip}",
+                "showWhen": {
+                  "mode": "show",
+                  "match": "all",
+                  "rules": [
+                    {
+                      "key": "photo_url",
+                      "op": "hasValue"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "text",
+                "value": "{tooltip}",
+                "showWhen": {
+                  "mode": "show",
+                  "match": "all",
+                  "rules": [
+                    {
+                      "key": "note",
+                      "op": "isEmpty"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "text",
+                "value": "{tooltip}",
+                "showWhen": {
+                  "mode": "hide",
+                  "match": "any",
+                  "rules": [
+                    {
+                      "key": "delay",
+                      "op": "greaterThan",
+                      "value": "0"
+                    },
+                    {
+                      "key": "line",
+                      "op": "startsWith",
+                      "value": "N"
+                    },
+                    {
+                      "key": "active",
+                      "op": "is",
+                      "value": "yes"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "B0000002-4C2D-4E5F-8A6B-7C8D9E0F1A2B",
+            "blocks": [
+              {
+                "kind": "text",
+                "value": "{tooltip}",
+                "showWhen": {
+                  "mode": "show",
+                  "rules": []
+                }
+              },
+              {
+                "kind": "text",
+                "value": "{tooltip}",
+                "showWhen": {
+                  "mode": "show",
+                  "match": "any",
+                  "rules": [
+                    {
+                      "key": "line",
+                      "op": "matchesPattern",
+                      "value": "N.*"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "button",
+                "button": {
+                  "id": "B0000020-4C2D-4E5F-8A6B-7C8D9E0F1A2B",
+                  "label": "Timetable",
+                  "action": {
+                    "kind": "link",
+                    "template": "https://example.org/{line}"
+                  },
+                  "showWhen": {
+                    "mode": "show",
+                    "match": "all",
+                    "rules": [
+                      {
+                        "key": "line",
+                        "op": "hasValue"
+                      }
+                    ]
+                  }
+                },
+                "showWhen": {
+                  "mode": "hide",
+                  "match": "all",
+                  "rules": [
+                    {
+                      "key": "line",
+                      "op": "isEmpty"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "rows",
+                "rows": [
+                  {
+                    "id": "B0000021-4C2D-4E5F-8A6B-7C8D9E0F1A2B",
+                    "title": "Speed",
+                    "value": "{speed}"
+                  }
+                ],
+                "showWhen": {
+                  "mode": "show",
+                  "match": "all",
+                  "rules": [
+                    {
+                      "key": "speed",
+                      "op": "hasValue"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "app",
+                "part": "place",
+                "showWhen": {
+                  "mode": "hide",
+                  "match": "all",
+                  "rules": [
+                    {
+                      "key": "hidden",
+                      "op": "is",
+                      "value": "true"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "actions": {
+          "items": [
+            {
+              "button": {
+                "id": "B0000030-4C2D-4E5F-8A6B-7C8D9E0F1A2B",
+                "label": "Call",
+                "action": {
+                  "kind": "call",
+                  "template": "{phone}"
+                },
+                "showWhen": {
+                  "mode": "show",
+                  "match": "all",
+                  "rules": [
+                    {
+                      "key": "phone",
+                      "op": "hasValue"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "styles": []
+}
