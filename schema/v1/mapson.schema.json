@@ -946,7 +946,10 @@
         { "required": ["fromData"] }
       ],
       "properties": {
-        "asset": { "$ref": "#/$defs/assetName", "description": "One of the layer's assets." },
+        "asset": {
+          "anyOf": [{ "$ref": "#/$defs/assetName" }, { "const": "" }],
+          "description": "One of the layer's assets; empty once it was deleted, drawn as an empty frame."
+        },
         "byValue": {
           "type": "object",
           "required": ["key", "map"],
