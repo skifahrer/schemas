@@ -345,9 +345,9 @@ Both are optional, so a file without them reads as before.
   known) or a **link** (`url`, `https`, which may hold `{keys}`; `offline: true` saves a
   key-free link's picture with the layer when it downloads). Names are unique in the layer: JSON
   Schema cannot say so, so the reader checks it and keeps the first of a repeated name.
-- **`picture`** on an `image` block is exactly one of `asset` (a name), `byValue` (`key`, `map`
-  from a value to an asset name, `otherwise`) or `fromData` (the block's `value`, with
-  `otherwise` when it does not load). `look` is `icon` or `wide`. `value` stays written for older
+- **`picture`** on an `image` block is exactly one of `asset` (a name, empty once that asset is
+  deleted: an empty frame), `byValue` (`key`, `map` from a value to an asset name, `otherwise`) or
+  `fromData` (the block's `value`, with `otherwise` when it does not load). `look` is `icon` or `wide`. `value` stays written for older
   readers whenever it can say something; an `image` block needs `value` or `picture`.
 - `asset:<name>` names an asset wherever a picture template is read.
 - A mapspack lists a layer's asset files among its `files` as `assets/<layerID>/<file>`, and a
