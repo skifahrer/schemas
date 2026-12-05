@@ -1,0 +1,69 @@
+{
+  "id": "030137E7-53C8-4A45-957B-EA1B64AC94CB",
+  "name": "Avalanche bulletins",
+  "isBuiltIn": false,
+  "drawsRegions": false,
+  "isOnlineOnly": true,
+  "stack": [
+    {
+      "id": "D563EB1C-1096-487A-A992-E8DA8DC99399",
+      "name": "Avalanche bulletins",
+      "symbol": "mountain.2",
+      "role": "base",
+      "opacity": 1,
+      "isEnabled": true,
+      "source": {
+        "url": {
+          "template": "https://avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json",
+          "maxZoom": 18,
+          "format": "api",
+          "attribution": "Euregio Tirol–Südtirol–Trentino"
+        }
+      },
+      "apiReading": {
+        "itemsPath": "",
+        "spelling": "decimal",
+        "latitudeKey": "",
+        "longitudeKey": "",
+        "positionKey": "",
+        "shownKeys": [],
+        "refreshSeconds": 1800,
+        "keepsLastAnswer": true,
+        "avalanche": {
+          "shown": "highest",
+          "labels": "icon",
+          "outlines": "https://regions.avalanches.org/micro-regions/{file}_micro-regions.geojson.json"
+        }
+      },
+      "details": {
+        "sections": [
+          {
+            "id": "5B0C7A52-3C1E-4B8E-9F2A-1D6E8C4B7A11",
+            "title": "Bulletin",
+            "blocks": [
+              {
+                "kind": "avalancheCard",
+                "parts": [
+                  "danger",
+                  "problems",
+                  "highlights",
+                  "activity",
+                  "snowpack",
+                  "weather",
+                  "travelAdvisory",
+                  "tendency",
+                  "photos",
+                  "link",
+                  "weekStrip"
+                ],
+                "texts": "folded",
+                "link": "https://avalanche.report/bulletin/{validDate}?region={regionID}"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "styles": []
+}
