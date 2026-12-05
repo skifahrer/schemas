@@ -1,0 +1,522 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 2,
+ "generatedAt": "2026-12-05T21:47:22Z",
+ "languages": [
+  "ca",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it",
+  "sk"
+ ],
+ "sources": [
+  {
+   "id": "avalanche-report",
+   "name": "Avalanche.report",
+   "provider": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+   "website": "https://avalanche.report",
+   "licence": "CC BY 4.0",
+   "countries": [
+    "AT",
+    "IT"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "it",
+    "en",
+    "fr",
+    "es",
+    "ca"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 11
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 11
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 11
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 11
+    },
+    {
+     "language": "es",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_es_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 11
+    },
+    {
+     "language": "ca",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_ca_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 11
+    }
+   ]
+  },
+  {
+   "id": "laviny-sk",
+   "name": "Lavíny.sk",
+   "provider": "Stredisko lavínovej prevencie HZS",
+   "website": "https://www.laviny.sk",
+   "countries": [
+    "SK"
+   ],
+   "status": "ok",
+   "languages": [
+    "sk",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "sk",
+     "format": "caaml5-xml",
+     "url": "https://static.laviny.sk/bulletins/latest/sk.xml",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "en",
+     "format": "caaml5-xml",
+     "url": "https://static.laviny.sk/bulletins/latest/en.xml",
+     "status": "ok",
+     "bulletins": 2
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "45b64cce-6df9-40c6-9fc0-251f50fc46f9",
+   "lang": "en",
+   "publicationTime": "2026-12-05T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-05T16:00:00Z",
+    "endTime": "2026-12-06T16:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "AT-07-02-02",
+     "name": "Lechtal Alps East"
+    },
+    {
+     "regionID": "AT-07-14-01",
+     "name": "Kauner Ridge"
+    },
+    {
+     "regionID": "AT-07-10",
+     "name": "Verwall Mountains Central"
+    },
+    {
+     "regionID": "AT-07-11",
+     "name": "Verwall Mountains East"
+    },
+    {
+     "regionID": "AT-07-01",
+     "name": "Allgäu Alps East"
+    },
+    {
+     "regionID": "AT-07-03",
+     "name": "Mieming Mountains"
+    },
+    {
+     "regionID": "AT-07-07",
+     "name": "Lechtal Alps West"
+    },
+    {
+     "regionID": "AT-07-08",
+     "name": "Lechtal Alps Central"
+    },
+    {
+     "regionID": "AT-07-14-04",
+     "name": "Kalkkögel"
+    },
+    {
+     "regionID": "AT-07-09",
+     "name": "Grieskogel Mountains"
+    },
+    {
+     "regionID": "AT-07-14-05",
+     "name": "Serles Ridge"
+    },
+    {
+     "regionID": "AT-07-14-02",
+     "name": "Kühtai - Geigen Ridge"
+    },
+    {
+     "regionID": "AT-07-14-03",
+     "name": "Sellrain - Alpein Mountains"
+    },
+    {
+     "regionID": "AT-07-04-01",
+     "name": "Karwendel Mountains West"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "2400"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "2400"
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "E",
+      "N",
+      "W",
+      "NW",
+      "NE"
+     ],
+     "elevation": {
+      "lowerBound": "2400",
+      "upperBound": "2900"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-06T16:00:00Z",
+      "endTime": "2026-12-07T16:00:00Z"
+     },
+     "highlights": "Hardly any decrease in avalanche danger."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Weak layers in the old snowpack represent the main danger.",
+    "comment": "Weak layers in the old snowpack can be released in isolated cases by individual winter sport participants. This applies in particular on very steep west, north and east facing slopes between approximately 2400 and 2900 m. Caution is to be exercised in particular in gullies and bowls, and behind abrupt changes in the terrain. Avalanches can reach medium size. Along the border with Vorarlberg these avalanche prone locations are more prevalent and larger.\n\nThe Avalanche Warning Service currently has only a small amount of information that has been collected in the field, so that the avalanche danger should be investigated especially thoroughly in the relevant locality."
+   },
+   "snowpackStructure": {
+    "comment": "Under the various new snow and snow-drift layers that formed in the middle of November the snowpack is characterised between approximately 2400 and 2900 m at the base by melt-freeze crusts and embedded faceted layers.\n\nShady slopes: The snowpack is fairly homogeneous and its surface consists of surface hoar.\n\nFrom a snow sport perspective, in most cases insufficient snow is lying."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-06",
+     "bulletinPhotos": [
+      {
+       "url": "https://avalanche.report/media_files/AT-07/a90a53fd-ddfb-428c-92af-89e11002d206.webp",
+       "copyright": "LWD Tirol",
+       "date": "2026-12-02",
+       "microRegionId": "AT-07-14-04",
+       "locationName": "Axamer Lizum"
+      },
+      {
+       "url": "https://avalanche.report/media_files/AT-07/c4fdc472-69ad-4114-adcd-5c4d8c5a1972.webp",
+       "copyright": "Tobias Holzknecht",
+       "date": "2026-12-01",
+       "locationName": "Gaislachkogel"
+      }
+     ]
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": [
+      "DP4"
+     ]
+    },
+    "RIKI": {
+     "sourceID": "avalanche-report"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+     "website": "https://avalanche.report"
+    }
+   },
+   "translations": {
+    "ca": {
+     "avalancheActivity": {
+      "highlights": "Les capes febles a la neu vella representen la principal font de perill.",
+      "comment": "Les capes febles a la neu vella poden ser desencadenades de manera aïllada al pas d'un sol muntanyenc. Això es dona especialment en vessants molt inclinats orientats a oest, nord i est entre els 2400 i els 2900 m aproximadament. Precaució sobretot en cubetes, canals i darrere de canvis abruptes de pendent. Les allaus poden atènyer mides mitjanes. Al llarg de la frontera amb el Vorarlberg aquests indrets perillosos són més nombrosos i grans.\n\nActualment, el servei de predicció d’allaus té informació limitada del terreny. Per tant, s'ha d'avaluar detingudament el perill d'allaus local."
+     },
+     "snowpackStructure": {
+      "comment": "Tra i 2400 e i 2900 m circa nella parte basale del manto di neve vecchia sono presenti croste da fusione e rigelo e, tra di loro, strati da metamorfismo costruttivo a cristalli sfaccettati sotales diverses capes de neu recent i ventada di metà novembre.\n\nAls vessants obacs: El mantell de neu és força homogeni, amb gebre de superfície.\n\nEn general no hi ha prou neu per la pràctica dels esports d'hivern."
+     },
+     "tendency": [
+      {
+       "highlights": "Escàs afebliment del perill d'allaus."
+      }
+     ],
+     "regions": {
+      "AT-07-02-02": "Alps del Lechtal orientals",
+      "AT-07-14-01": "Carena Kauner",
+      "AT-07-10": "Grup del Verwall central",
+      "AT-07-11": "Grup del Verwall oriental",
+      "AT-07-01": "Alps de l’Allgäu orientals",
+      "AT-07-03": "Monts de Mieming",
+      "AT-07-07": "Alps del Lechtal occidentals",
+      "AT-07-08": "Alps del Lechtal centrals",
+      "AT-07-14-04": "Kalkkögel",
+      "AT-07-09": "Grup del Grieskogel",
+      "AT-07-14-05": "Carena del Serles",
+      "AT-07-14-02": "Kühtai – Carena Geigen",
+      "AT-07-14-03": "Sellrain – Monts de l’Alpein",
+      "AT-07-04-01": "Monts del Karwendel occidentals"
+     }
+    },
+    "de": {
+     "avalancheActivity": {
+      "highlights": "Schwachschichten im Altschnee sind die Hauptgefahr.",
+      "comment": "Schwachschichten im Altschnee können vereinzelt von einzelnen Wintersportlern ausgelöst werden. Dies vor allem an sehr steilen West-, Nord- und Osthängen zwischen etwa 2400 und 2900 m. Vorsicht vor allem in Rinnen, Mulden und hinter Geländekanten. Lawinen können mittlere Größe erreichen. Entlang der Grenze zu Vorarlberg sind diese Gefahrenstellen häufiger und größer.\n\nDer Lawinenwarndienst hat derzeit wenig Informationen aus dem Gelände, weshalb die Lawinengefahr vor Ort besonders gründlich überprüft werden sollte."
+     },
+     "snowpackStructure": {
+      "comment": "Unter den verschiedenen Neu- und Triebschneeschichten von Mitte November enthält die Altschneedecke zwischen etwa 2400 und 2900 m in ihrem unteren Teil Schmelzkrusten und dazwischen kantig aufgebaute Schichten.\n\nSchattenhänge: Die Schneedecke ist recht homogen, mit Oberflächenreif auf der Oberfläche.\n\nEs liegt für Schneesport meist zu wenig Schnee."
+     },
+     "tendency": [
+      {
+       "highlights": "Kaum Rückgang der Lawinengefahr."
+      }
+     ],
+     "regions": {
+      "AT-07-02-02": "Lechtaler Alpen Ost",
+      "AT-07-14-01": "Kaunergrat",
+      "AT-07-10": "Verwallgruppe Mitte",
+      "AT-07-11": "Verwallgruppe Ost",
+      "AT-07-01": "Allgäuer Alpen Ost",
+      "AT-07-03": "Mieminger Gebirge",
+      "AT-07-07": "Lechtaler Alpen West",
+      "AT-07-08": "Lechtaler Alpen Mitte",
+      "AT-07-14-04": "Kalkkögel",
+      "AT-07-09": "Grieskogelgruppe",
+      "AT-07-14-05": "Serleskamm",
+      "AT-07-14-02": "Kühtai - Geigenkamm",
+      "AT-07-14-03": "Sellrain - Alpeiner Berge",
+      "AT-07-04-01": "Karwendel West"
+     }
+    },
+    "es": {
+     "avalancheActivity": {
+      "highlights": "Las capas débiles en la nieve antigua representan la principal fuente de peligro.",
+      "comment": "Las capas débiles en la nieve antigua pueden ser desencadenadas de manera aislada al paso de un solo montañero. Esto se da especialmente en las laderas muy inclinadas orientadas a oeste, norte y este entre los 2400 y los 2900 m aproximadamente. Precaución sobre todo en las cubetas, canales y detrás de los cambios abruptos de pendiente. Los aludes pueden alcanzar tamaños medianos. A lo largo de la frontera con el Vorarlberg estos lugares peligrosos son más numerosos y extensos.\n\nActualmente, el servicio de predicción de aludes tiene información limitada del terreno. Por lo tanto, debe evaluarse detenidamente el peligro de aludes local."
+     },
+     "snowpackStructure": {
+      "comment": "Tra i 2400 e i 2900 m circa nella parte basale del manto di neve vecchia sono presenti croste da fusione e rigelo e, tra di loro, strati da metamorfismo costruttivo a cristalli sfaccettati debajo las diversas capas de nieve reciente y venteada di metà novembre.\n\nEn las laderas umbrías: El manto de nieve es bastante homogéneo, con escarcha de superficie.\n\nEn general no hay suficiente nieve para la práctica de los deportes de invierno."
+     },
+     "tendency": [
+      {
+       "highlights": "Escaso descenso del peligro de aludes."
+      }
+     ],
+     "regions": {
+      "AT-07-02-02": "Alpes de Lechtal orientales",
+      "AT-07-14-01": "Cordillera Kauner",
+      "AT-07-10": "Grupo del Verwall central",
+      "AT-07-11": "Grupo del Verwall oriental",
+      "AT-07-01": "Alpes de Allgäu orientales",
+      "AT-07-03": "Montes de Mieming",
+      "AT-07-07": "Alpes de Lechtal occidentales",
+      "AT-07-08": "Alpes de Lechtal centrales",
+      "AT-07-14-04": "Kalkkögel",
+      "AT-07-09": "Grupo del Grieskogel",
+      "AT-07-14-05": "Cordillera del Serles",
+      "AT-07-14-02": "Kühtai - Cordillera Geigen",
+      "AT-07-14-03": "Sellrain - Montes del Alpein",
+      "AT-07-04-01": "Montes del Karwendel occidentales"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Des couches fragiles dans la neige ancienne constituent le danger principal.",
+      "comment": "Des couches fragiles dans la neige ancienne peuvent être déclenchées de manière isolée par des amateurs de sports d'hiver isolés. Ceci surtout sur les pentes très raides exposées à l'ouest, au nord et à l'est entre environ 2400 et 2900 m. Prudence surtout dans les combes, couloirs et derrière les ruptures de terrain. Des avalanches peuvent atteindre une taille moyenne. Le long de la frontière avec le Vorarlberg ces endroits dangereux sont plus fréquents et plus étendus.\n\nLe service de prévisions d'avalanches n'a pas beaucoup d'informations actuellement en provenance du terrain, c'est pourquoi le danger d'avalanche devrait être étudié avec une attention particulière sur le terrain."
+     },
+     "snowpackStructure": {
+      "comment": "Sous les différentes couches de neige fraîche et soufflée {⚠ von_Anfangs} novembre, entre environ 2400 et 2900 m, la neige ancienne est caractérisée par des croûtes de regel et entre celles-ci des couches à grains facettés, dans sa partie inférieure.\n\nSur les pentes à l'ombre: Le manteau neigeux est assez homogène, avec du givre de surface non enfoui.\n\nIl y a en général trop peu de neige pour les sports d'hiver."
+     },
+     "tendency": [
+      {
+       "highlights": "Diminution à peine marquée du danger d'avalanches."
+      }
+     ],
+     "regions": {
+      "AT-07-02-02": "Alpes de Lechtal orientales",
+      "AT-07-14-01": "Chaîne Kauner",
+      "AT-07-10": "Groupe du Verwall central",
+      "AT-07-11": "Groupe du Verwall oriental",
+      "AT-07-01": "Alpes de l’Allgäu orientales",
+      "AT-07-03": "Monts de Mieming",
+      "AT-07-07": "Alpes de Lechtal occidentales",
+      "AT-07-08": "Alpes de Lechtal centrales",
+      "AT-07-14-04": "Kalkkögel",
+      "AT-07-09": "Groupe du Grieskogel",
+      "AT-07-14-05": "Chaîne du Serles",
+      "AT-07-14-02": "Kühtai - Chaîne Geigen",
+      "AT-07-14-03": "Sellrain - Monts de l’Alpein",
+      "AT-07-04-01": "Monts du Karwendel occidentaux"
+     }
+    },
+    "it": {
+     "avalancheActivity": {
+      "highlights": "Gli strati deboli presenti nella neve vecchia rappresentano la principale fonte di pericolo.",
+      "comment": "Gli strati deboli presenti nella neve vecchia possono distaccarsi a livello isolato in seguito al passaggio di un singolo appassionato di sport invernali. Ciò soprattutto sui pendii molto ripidi esposti a ovest, nord ed est tra i 2400 e i 2900 m circa. Attenzione soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza. Le valanghe possono raggiungere dimensioni medie. Lungo il confine con il Vorarlberg questi punti pericolosi sono più numerosi e grandi.\n\nAttualmente il servizio di previsione valanghe dispone di informazioni limitate dal territorio. Il pericolo di valanghe dovrebbe quindi essere valutato con particolare attenzione sul posto."
+     },
+     "snowpackStructure": {
+      "comment": "Tra i 2400 e i 2900 m circa nella parte basale del manto di neve vecchia sono presenti croste da fusione e rigelo e, tra di loro, strati da metamorfismo costruttivo a cristalli sfaccettati sotto i diversi strati di neve fresca e ventata di metà novembre.\n\nSui pendii ombreggiati: Il manto nevoso è piuttosto omogeneo, con brina di superficie sulla superficie.\n\nÈ generalmente presente troppo poca neve per la pratica degli sport invernali."
+     },
+     "tendency": [
+      {
+       "highlights": "Scarso calo del pericolo di valanghe."
+      }
+     ],
+     "regions": {
+      "AT-07-02-02": "Alpi della Lechtal orientali",
+      "AT-07-14-01": "Catena Kauner",
+      "AT-07-10": "Gruppo del Verwall centrale",
+      "AT-07-11": "Gruppo del Verwall orientale",
+      "AT-07-01": "Alpi dell'Allgäu orientali",
+      "AT-07-03": "Monti di Mieming",
+      "AT-07-07": "Alpi della Lechtal occidentali",
+      "AT-07-08": "Alpi della Lechtal centrali",
+      "AT-07-14-04": "Kalkkögel",
+      "AT-07-09": "Gruppo del Grieskogel",
+      "AT-07-14-05": "Catena del Serles",
+      "AT-07-14-02": "Kühtai - Catena Geigen",
+      "AT-07-14-03": "Sellrain - Monti dell'Alpein",
+      "AT-07-04-01": "Monti del Karwendel occidentali"
+     }
+    }
+   }
+  },
+  {
+   "bulletinID": "486e6538-9405-4acb-a64a-6fba0692a321",
+   "lang": "sk",
+   "publicationTime": "2026-12-05T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-05T23:00:00Z",
+    "endTime": "2026-12-06T23:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "SK-07",
+     "name": "Krivánska Malá Fatra"
+    },
+    {
+     "regionID": "SK-04",
+     "name": "Nízke Tatry - východ"
+    },
+    {
+     "regionID": "SK-06",
+     "name": "Veľká Fatra"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "NE",
+      "E",
+      "NW",
+      "W",
+      "N"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "comment": "na J klesajúca, na S zotrvalá"
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Pozor na kritické - trvalo slabé vrstvy v snehovej pokrývke.",
+    "comment": "Vo Fatrách a vo východnej časti Nízkych Tatier trvá nad hranicou lesa MALÉ lavínové nebezpečenstvo, 1.stupeň. Problémom sú lokálne trvalo slabé vrstvy vo vnútri snehovej pokrývky na S sektore. Vplyvom malej výšky snehu a dlhodobo trvajúcich nízkych teplôt sa nepredpokladá výrazná stabilizácia. Nebezpečenstvo lavín tu spočíva hlavne v strhnutí osoby do exponovaného terénu."
+   },
+   "snowpackStructure": {
+    "comment": "Celkovo sa v pohoriach nachádza 15 až 40 cm snehu. Vo vnútri snehovej pokrývky sa nachádzajú slabé vrstvy hranatozrnného snehu a to najmä v severných a tienistých svahoch. Naopak na južne orientovaných svahoch sa vytvorila kôra alebo tvrdá vrstva firnu."
+   },
+   "source": {
+    "provider": {
+     "name": "Stredisko lavínovej prevencie HZS",
+     "website": "https://www.laviny.sk"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "laviny-sk"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Watch out for critical—persistently weak layers in the snowpack.",
+      "comment": "In the Fatra Mountains and the eastern part of the Low Tatras, there is a LOW avalanche danger (Level 1) above the tree line. The problem is localized, persistently weak layers within the snowpack on the south-facing slopes. Due to the shallow snow depth and prolonged low temperatures, no significant stabilization is expected. The avalanche danger here lies primarily in a person being swept into exposed terrain."
+     },
+     "snowpackStructure": {
+      "comment": "Overall, there is 15 to 40 cm of snow in the mountains. Within the snowpack, there are weak layers of angular-grained snow, particularly on northern and shaded slopes. In contrast, a crust or hard layer of firn has formed on south-facing slopes."
+     },
+     "tendency": [
+      {
+       "comment": "decreasing in the north, steady in the south"
+      }
+     ],
+     "regions": {
+      "SK-07": "Krivánska Malá Fatra",
+      "SK-04": "Nízke Tatry - východ",
+      "SK-06": "Veľká Fatra"
+     }
+    }
+   }
+  }
+ ]
+}

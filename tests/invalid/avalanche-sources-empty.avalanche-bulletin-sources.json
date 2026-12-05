@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin-sources.schema.json",
+  "output": "bulletin.json",
+  "settings": {
+    "timeoutSeconds": 30,
+    "retries": 3,
+    "retryDelaySeconds": 5,
+    "userAgent": "riki-maps-avalanche-bulletin/1"
+  },
+  "sources": []
+}

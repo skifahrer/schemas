@@ -24,6 +24,8 @@ And one the pipeline publishes:
 | | | |
 |---|---|---|
 | [`maps.json`](#mapsjson) | the region catalog skifahrer/maptiles publishes | [`maps.schema.json`](schema/v1/maps.schema.json) |
+| [`bulletin.json`](#bulletinjson) | every avalanche bulletin skifahrer/maptiles gathers, in all its languages | [`avalanche-bulletin.schema.json`](schema/v1/avalanche-bulletin.schema.json) |
+| [`avalanche-bulletins.json`](#bulletinjson) | where maptiles reads those bulletins (its `config/`) | [`avalanche-bulletin-sources.schema.json`](schema/v1/avalanche-bulletin-sources.schema.json) |
 
 And the files of [skifahrer/traffic-signs](#traffic-signs):
 
@@ -672,6 +674,45 @@ of its own (`world`). OpenStreetMap has no such id of its own: a
 boundary relation's number is unique but opaque, and ISO 3166-2 codes cover only official
 subdivisions, not osm.fr's groupings or cut-outs. `tools/validate.py` refuses a catalog that
 uses one id twice.
+
+## bulletin.json
+
+Every avalanche bulletin maptiles' daily workflow *Data · avalanche bulletin* gathers, written at
+the root of skifahrer/maptiles and read by Riki Maps' *Avalanche bulletin* layer. The run reads
+the sources of maptiles' `config/avalanche-bulletins.json` (schema
+[`avalanche-bulletin-sources.schema.json`](schema/v1/avalanche-bulletin-sources.schema.json)):
+each source's documents, one per language, in CAAML v5 XML, v6 XML or v6 JSON.
+
+| | |
+|---|---|
+| Schema | [`schema/v1/avalanche-bulletin.schema.json`](schema/v1/avalanche-bulletin.schema.json) |
+| Examples | [`tests/valid/two-sources.avalanche-bulletin.json`](tests/valid/two-sources.avalanche-bulletin.json), [`tests/valid/maptiles.avalanche-bulletin-sources.json`](tests/valid/maptiles.avalanche-bulletin-sources.json) |
+| Media | UTF-8 JSON |
+
+It is a CAAML v6 bulletin collection, so any v6 reader takes it as it is:
+
+```jsonc
+{
+  "version": 1,
+  "generatedAt": "2026-12-05T16:15:20Z",
+  "languages": ["ca", "de", "en", "es", "fr", "it", "sk"],
+  "sources": [{ "id": "laviny-sk", "status": "ok", "languages": ["sk", "en"],
+                "documents": [{ "language": "sk", "format": "caaml5-xml", "url": "…", "status": "ok", "bulletins": 2 }] }],
+  "bulletins": [{
+    // CAAML v6 JSON in the source's primary language, texts as plain text
+    "bulletinID": "7f86144b-…", "lang": "sk", "regions": [{ "regionID": "SK-01", "name": "Vysoké Tatry - východ" }],
+    "dangerRatings": [{ "mainValue": "moderate", "elevation": { "lowerBound": "1600" } }],
+    "customData": { "RIKI": { "sourceID": "laviny-sk" } },
+    // the other languages' words; the facts are the bulletin's own
+    "translations": { "en": { "avalancheActivity": { "highlights": "…" }, "regions": { "SK-01": "High Tatras - East" } } }
+  }]
+}
+```
+
+- A source's `status`: `ok`, `partial` (some languages failed), `stale` (all failed; the last
+  run's bulletins still valid are kept, each with `customData.RIKI.stale`), `failed`.
+- `translations.<lang>` holds the texts, `tendency`, region names by id and each problem's
+  `comment` in the order of `avalancheProblems`.
 
 ## Traffic signs
 

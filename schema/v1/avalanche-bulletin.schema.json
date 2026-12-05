@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+  "title": "avalanche bulletin v1",
+  "description": "`bulletin.json`, which the maptiles workflow “Data · avalanche bulletin” writes every day from the sources of `config/avalanche-bulletins.json`, and Riki Maps' Avalanche bulletin layer reads. It is a CAAML v6 bulletin collection (`bulletins`, each as CAAML v6 JSON in its source's primary language), so any v6 reader takes it; beside it the run's sources and, in each bulletin, its other languages' words.",
+  "type": "object",
+  "required": ["version", "generatedAt", "languages", "sources", "bulletins"],
+  "properties": {
+    "$schema": { "type": "string", "description": "The schema the file follows: this schema's $id." },
+    "version": { "const": 1, "description": "The shape of this file; a new one is a new number." },
+    "generatedAt": { "$ref": "#/$defs/time", "description": "When the run wrote the file." },
+    "languages": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/language" },
+      "uniqueItems": true,
+      "description": "Every language some bulletin is written in, sorted."
+    },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+    "bulletins": { "type": "array", "items": { "$ref": "#/$defs/bulletin" } }
+  },
+  "$defs": {
+    "time": { "type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T" },
+    "language": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)?$" },
+    "text": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "object",
+      "required": ["id", "status", "languages", "documents"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "name": { "type": "string" },
+        "provider": { "type": "string" },
+        "website": { "type": "string", "format": "uri" },
+        "licence": { "type": "string" },
+        "countries": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}$" } },
+        "status": {
+          "enum": ["ok", "partial", "stale", "failed"],
+          "description": "`ok` every document read; `partial` some; `stale` none, and the last run's still valid bulletins kept; `failed` none and nothing kept."
+        },
+        "languages": { "type": "array", "items": { "$ref": "#/$defs/language" }, "description": "The languages read this run." },
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["language", "format", "url", "status"],
+            "properties": {
+              "language": { "$ref": "#/$defs/language" },
+              "format": { "enum": ["caaml6-json", "caaml6-xml", "caaml5-xml", "auto"] },
+              "url": { "type": "string", "format": "uri" },
+              "status": { "enum": ["ok", "failed"] },
+              "bulletins": { "type": "integer", "minimum": 0 },
+              "error": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "danger": { "enum": ["low", "moderate", "considerable", "high", "very_high", "no_snow", "no_rating"] },
+    "elevation": {
+      "type": "object",
+      "properties": {
+        "lowerBound": { "type": "string", "pattern": "^(\\d+|treeline)$" },
+        "upperBound": { "type": "string", "pattern": "^(\\d+|treeline)$" }
+      },
+      "minProperties": 1,
+      "additionalProperties": false
+    },
+    "period": { "enum": ["all_day", "earlier", "later"] },
+    "aspect": { "enum": ["N", "NE", "E", "SE", "S", "SW", "W", "NW", "n/a"] },
+    "words": {
+      "type": "object",
+      "properties": { "highlights": { "$ref": "#/$defs/text" }, "comment": { "$ref": "#/$defs/text" } },
+      "minProperties": 1
+    },
+    "texts": {
+      "properties": {
+        "highlights": { "$ref": "#/$defs/text" },
+        "avalancheActivity": { "$ref": "#/$defs/words" },
+        "snowpackStructure": { "$ref": "#/$defs/words" },
+        "travelAdvisory": { "$ref": "#/$defs/words" },
+        "weatherForecast": { "$ref": "#/$defs/words" },
+        "weatherReview": { "$ref": "#/$defs/words" }
+      }
+    },
+    "bulletin": {
+      "type": "object",
+      "description": "One CAAML v6 bulletin, plain text (no markup) in its texts.",
+      "required": ["bulletinID", "lang", "regions", "dangerRatings", "customData"],
+      "allOf": [{ "$ref": "#/$defs/texts" }],
+      "properties": {
+        "bulletinID": { "type": "string", "minLength": 1 },
+        "lang": { "$ref": "#/$defs/language" },
+        "publicationTime": { "$ref": "#/$defs/time" },
+        "validTime": {
+          "type": "object",
+          "properties": { "startTime": { "$ref": "#/$defs/time" }, "endTime": { "$ref": "#/$defs/time" } }
+        },
+        "nextUpdate": { "$ref": "#/$defs/time" },
+        "unscheduled": { "type": "boolean" },
+        "source": {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "object",
+              "properties": { "name": { "type": "string" }, "website": { "type": "string", "format": "uri" } }
+            }
+          }
+        },
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["regionID"],
+            "properties": { "regionID": { "type": "string", "minLength": 1 }, "name": { "type": "string" } }
+          }
+        },
+        "dangerRatings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["mainValue"],
+            "properties": {
+              "mainValue": { "$ref": "#/$defs/danger" },
+              "elevation": { "$ref": "#/$defs/elevation" },
+              "validTimePeriod": { "$ref": "#/$defs/period" }
+            }
+          }
+        },
+        "avalancheProblems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["problemType"],
+            "properties": {
+              "problemType": {
+                "enum": ["new_snow", "wind_slab", "persistent_weak_layers", "wet_snow", "gliding_snow", "cornices", "no_distinct_avalanche_problem", "favourable_situation"]
+              },
+              "aspects": { "type": "array", "items": { "$ref": "#/$defs/aspect" } },
+              "elevation": { "$ref": "#/$defs/elevation" },
+              "validTimePeriod": { "$ref": "#/$defs/period" },
+              "snowpackStability": { "type": "string" },
+              "frequency": { "type": "string" },
+              "avalancheSize": { "type": "integer", "minimum": 1, "maximum": 5 },
+              "dangerRatingValue": { "$ref": "#/$defs/danger" },
+              "comment": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "tendency": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tendencyType": { "enum": ["decreasing", "steady", "increasing"] },
+              "highlights": { "$ref": "#/$defs/text" },
+              "comment": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "customData": {
+          "type": "object",
+          "required": ["RIKI"],
+          "description": "The services' own data, as they wrote it, and the run's under `RIKI`.",
+          "properties": {
+            "RIKI": {
+              "type": "object",
+              "required": ["sourceID"],
+              "additionalProperties": false,
+              "properties": {
+                "sourceID": { "type": "string", "description": "The `id` of the source in `sources`." },
+                "stale": { "const": true, "description": "Kept from the last run because its source failed this one." }
+              }
+            }
+          }
+        },
+        "translations": {
+          "type": "object",
+          "description": "The bulletin's words in each other language, by language; the facts stay those above.",
+          "propertyNames": { "$ref": "#/$defs/language" },
+          "additionalProperties": {
+            "type": "object",
+            "allOf": [{ "$ref": "#/$defs/texts" }],
+            "properties": {
+              "regions": {
+                "type": "object",
+                "description": "Region names by region id.",
+                "additionalProperties": { "type": "string", "minLength": 1 }
+              },
+              "tendency": { "type": "array", "items": { "type": "object" } },
+              "avalancheProblems": {
+                "type": "array",
+                "description": "Each problem's comment, in the order of `avalancheProblems`.",
+                "items": { "type": "object", "properties": { "comment": { "$ref": "#/$defs/text" } } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
