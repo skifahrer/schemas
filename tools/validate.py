@@ -18,6 +18,7 @@ A folder is read as a mapspack; a .mapszip or .mapsaar is unpacked into one firs
 sign and country instead; `--regulations` its `regulations/` folder, one `<country>.json` each.
 Exits 1 when any file does not come out as expected.
 """
+
 import argparse
 import hashlib
 import json
@@ -33,10 +34,26 @@ from referencing import Registry, Resource
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCHEMAS = ROOT / "schema" / "v1"
-NAMES = ("mapson", "servson", "mapszip", "mapspack", "maps", "sign", "sign-names", "signs-data",
-         "regulations", "avalanche-bulletin", "avalanche-bulletin-sources")
-SUFFIXES = {".mapson": "mapson", ".rikimap": "mapson", ".servson": "servson",
-            ".mapszip": "mapszip-file", ".mapsaar": "mapsaar-file"}
+NAMES = (
+    "mapson",
+    "servson",
+    "mapszip",
+    "mapspack",
+    "maps",
+    "sign",
+    "sign-names",
+    "signs-data",
+    "regulations",
+    "avalanche-bulletin",
+    "avalanche-bulletin-sources",
+)
+SUFFIXES = {
+    ".mapson": "mapson",
+    ".rikimap": "mapson",
+    ".servson": "servson",
+    ".mapszip": "mapszip-file",
+    ".mapsaar": "mapsaar-file",
+}
 MAGIC = b"RKZS"
 CONTAINER_VERSIONS = (1, 2)
 
@@ -53,8 +70,7 @@ def load(name):
 def validators(override=None):
     schemas = {name: load(name) for name in NAMES}
     # servson, mapspack and maps $ref mapson's $defs, signs-data and regulations sign's; under their real ids
-    registry = Registry().with_resources(
-        (schema["$id"], Resource.from_contents(schema)) for schema in schemas.values())
+    registry = Registry().with_resources((schema["$id"], Resource.from_contents(schema)) for schema in schemas.values())
     if override:
         schema = json.loads(pathlib.Path(override).read_text(encoding="utf-8"))
         schemas = {name: schema for name in schemas}
@@ -77,8 +93,7 @@ def kind_of(path):
         return "avalanche-bulletin"
     if name == "avalanche-bulletins.json":
         return "avalanche-bulletin-sources"
-    for kind in ("sign-names", "signs-data", "sign", "regulations", "avalanche-bulletin-sources",
-                 "avalanche-bulletin"):
+    for kind in ("sign-names", "signs-data", "sign", "regulations", "avalanche-bulletin-sources", "avalanche-bulletin"):
         if name.endswith(f".{kind}.json"):
             return kind
     return SUFFIXES.get(path.suffix.lower(), "mapson")
@@ -125,7 +140,7 @@ def mapszip_issues(checking, data):
     if 9 + length > len(data):
         return ["manifest runs past the end of the file"]
     try:
-        manifest = json.loads(data[9:9 + length])
+        manifest = json.loads(data[9 : 9 + length])
     except ValueError as error:
         return [f"manifest is not JSON: {error}"]
     found = schema_issues(checking["mapszip"], manifest, "manifest ")
@@ -134,7 +149,7 @@ def mapszip_issues(checking, data):
     offset = 9 + length
     bodies = {}
     for entry in manifest["entries"]:
-        raw = data[offset:offset + entry["compressedSize"]]
+        raw = data[offset : offset + entry["compressedSize"]]
         offset += entry["compressedSize"]
         if len(raw) < entry["compressedSize"]:
             return found + [f"{entry['path']}: payload ends early"]
@@ -201,8 +216,7 @@ def mapsaar_issues(checking, path):
     if not tool:
         return ["a .mapsaar is an Apple Archive: unpack it with `aa extract` and pass the folder"]
     with tempfile.TemporaryDirectory() as folder:
-        done = subprocess.run([tool, "extract", "-i", str(path), "-d", folder],
-                              capture_output=True, text=True)
+        done = subprocess.run([tool, "extract", "-i", str(path), "-d", folder], capture_output=True, text=True)
         if done.returncode:
             return [f"not an Apple Archive: {done.stderr.strip()}"]
         return mapspack_issues(checking, pathlib.Path(folder))
@@ -278,13 +292,16 @@ def issues(checking, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("files", nargs="+")
-    parser.add_argument("--expect-invalid", action="store_true",
-                        help="every file must FAIL validation")
+    parser.add_argument("--expect-invalid", action="store_true", help="every file must FAIL validation")
     parser.add_argument("--schema", help="check every JSON file against this schema instead")
-    parser.add_argument("--signs", action="store_true",
-                        help="each argument is the signs/ folder of a traffic-signs checkout")
-    parser.add_argument("--regulations", action="store_true",
-                        help="each argument is the regulations/ folder of a traffic-signs checkout")
+    parser.add_argument(
+        "--signs", action="store_true", help="each argument is the signs/ folder of a traffic-signs checkout"
+    )
+    parser.add_argument(
+        "--regulations",
+        action="store_true",
+        help="each argument is the regulations/ folder of a traffic-signs checkout",
+    )
     args = parser.parse_args()
 
     checking = validators(args.schema)
@@ -306,8 +323,7 @@ def main():
         found = issues(checking, pathlib.Path(name))
         if args.expect_invalid:
             ok = bool(found)
-            print(f"{'ok  ' if ok else 'FAIL'} {name}: "
-                  f"{found[0] if found else 'validated, but should not have'}")
+            print(f"{'ok  ' if ok else 'FAIL'} {name}: {found[0] if found else 'validated, but should not have'}")
         else:
             ok = not found
             print(f"{'ok  ' if ok else 'FAIL'} {name}")
