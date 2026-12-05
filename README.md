@@ -255,7 +255,7 @@ and one or more `sections`, each a title above blocks.
 - `details` absent: the layer's default layout. `actions` absent: the app's default buttons;
   `"items": []`: none. A `header` key left out keeps the app's own.
 - `{key}` is the point's value; a bare key with no braces is the whole value.
-- Block kinds: `connectionCard`, `weatherCard`, `rows`, `button`, `text`, `image`, and `app`,
+- Block kinds: `connectionCard`, `weatherCard`, `avalancheCard`, `rows`, `button`, `text`, `image`, and `app`,
   the reader's own parts of the sheet (`place`, `nearby`, `shape`, `pictures`, `group`,
   `contact`, `wikipedia`, `allTags`), each at most once. Sections hold 10 other blocks at most, all together.
 - **The weather card** shows a station's values, or any point's that carry weather. Each of
@@ -271,6 +271,27 @@ and one or more `sections`, each a title above blocks.
                 { "quantity": "snowDepth", "key": "HS", "unit": "cm" },
                 { "quantity": "snowChange24h", "key": "HSD24" },
                 { "quantity": "windSpeed", "key": "wind_speed", "unit": "m/s" } ] }
+  ```
+- **The avalanche bulletin card** shows the CAAML bulletin of a tapped region: its `parts`, in
+  order, of `danger`, `problems`, `highlights`, `activity`, `snowpack`, `weather`,
+  `travelAdvisory`, `tendency`, `photos` and `link` (absent: all of them, in that order). `texts`
+  is `folded` (the default) or `open`; `link` is a template of the region's keys for the
+  service's own bulletin, empty for no button. A part the bulletin lacks drops; with no bulletin
+  the card hides. A reader skips a part it does not know and keeps it through a save.
+
+  ```jsonc
+  { "kind": "avalancheCard", "parts": ["danger", "problems", "highlights", "tendency", "link"],
+    "texts": "folded", "link": "https://avalanche.report/bulletin/{validDate}?region={regionID}" }
+  ```
+- **Avalanche bulletins.** `apiReading.avalanche` says the API answers with CAAML v6 avalanche
+  bulletins, whoever publishes them. Each region they name is drawn from the EAWS region
+  outlines, `outlines` being where they are (an http or https template of the repository's
+  `{file}`, `AT-07`; absent: regions.avalanches.org), coloured by the level `shown`: `highest`,
+  `above` or `below` the elevation bound, `morning` or `afternoon`. `labels` is `icon`, the
+  level's EAWS icon (the default), or `number`.
+
+  ```jsonc
+  "avalanche": { "shown": "highest", "labels": "icon" }
   ```
 - **A weather station network.** `apiReading.stations` says the API answers with a network of
   stations in LWD Tirol's GeoJSON format, whoever publishes it, and `shown` what each station is

@@ -671,6 +671,16 @@
         "connectionCard": { "$ref": "#/$defs/connectionCard", "description": "Legacy: the connection card, read as the default layout when the layer has no `details`." },
         "refreshSeconds": { "type": "integer", "minimum": 0 },
         "cookies": { "$ref": "#/$defs/cookiePreflight" },
+        "avalanche": {
+          "type": "object",
+          "required": ["shown"],
+          "description": "The answer is CAAML v6 avalanche bulletins, whoever publishes them: each region the bulletins name is drawn from the EAWS outlines in its danger level's colour.",
+          "properties": {
+            "shown": { "type": "string", "enum": ["highest", "above", "below", "morning", "afternoon"], "description": "The level a region is coloured by: the day's highest, above or below the elevation bound, the morning's or the afternoon's." },
+            "labels": { "type": "string", "enum": ["icon", "number"], "description": "What a region's label point wears: the EAWS icon of its level, or the level's number. Absent: `icon`." },
+            "outlines": { "type": "string", "pattern": "^https?://.*\\{file\\}", "description": "Where the EAWS region outlines are, a template of the repository's `{file}` (`AT-07`). Absent: regions.avalanches.org." }
+          }
+        },
         "stations": {
           "type": "object",
           "required": ["shown"],
@@ -796,13 +806,14 @@
       "required": ["kind"],
       "description": "One block of a section. A reader skips a `kind` it does not know and keeps it through a save.",
       "properties": {
-        "kind": { "type": "string", "description": "Known: `connectionCard`, `weatherCard`, `rows`, `button`, `text`, `image`, `app`." },
+        "kind": { "type": "string", "description": "Known: `connectionCard`, `weatherCard`, `avalancheCard`, `rows`, `button`, `text`, `image`, `app`." },
         "id": { "$ref": "#/$defs/uuid" },
         "showWhen": { "$ref": "#/$defs/detailShowWhen" }
       },
       "allOf": [
         { "if": { "properties": { "kind": { "const": "connectionCard" } } }, "then": { "$ref": "#/$defs/connectionCard" } },
         { "if": { "properties": { "kind": { "const": "weatherCard" } } }, "then": { "$ref": "#/$defs/weatherCard" } },
+        { "if": { "properties": { "kind": { "const": "avalancheCard" } } }, "then": { "$ref": "#/$defs/avalancheCard" } },
         { "if": { "properties": { "kind": { "const": "rows" } } }, "then": { "$ref": "#/$defs/detailRows" } },
         { "if": { "properties": { "kind": { "const": "button" } } },
           "then": { "required": ["button"], "properties": { "button": { "$ref": "#/$defs/detailButton" } } } },
@@ -858,6 +869,20 @@
         "timeKey": { "type": "string", "description": "When the values were measured: a key of the point or a template." },
         "oldAfterMinutes": { "type": "integer", "minimum": 1, "description": "Values older than this are shown as old. Absent: 180." },
         "charts": { "type": "string", "enum": ["series", "service", "none"], "description": "Under the card: the station's series, the service's pictures, or none. Absent: `none`." }
+      }
+    },
+    "avalancheCard": {
+      "type": "object",
+      "description": "The avalanche bulletin of a tapped region. A part the bulletin lacks drops, and with no bulletin found the card hides.",
+      "properties": {
+        "parts": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+          "uniqueItems": true,
+          "description": "The parts shown, in order. Known: `danger`, `problems`, `highlights`, `activity`, `snowpack`, `weather`, `travelAdvisory`, `tendency`, `photos`, `link`. A reader skips one it does not know and keeps it through a save. Absent: all, in that order."
+        },
+        "texts": { "type": "string", "enum": ["folded", "open"], "description": "Whether the bulletin's texts start folded to their first lines. Absent: `folded`." },
+        "link": { "type": "string", "description": "The service's own bulletin, a template of the region's keys (`{regionID}`, `{validDate}`). Empty or absent: no button." }
       }
     },
     "weatherCardValue": {
