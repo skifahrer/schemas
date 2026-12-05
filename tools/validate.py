@@ -11,7 +11,8 @@ Each file is checked against the schema its name says: by extension, or `maps.js
 `*.maps.json` for the catalog and `package.json` / `*.package.json` for a mapspack manifest;
 `*.sign.json` for one country's traffic sign, `*.sign-names.json` for a sign's names and
 `*.signs-data.json` for the traffic signs viewer's data.json, `*.regulations.json` for a
-country's traffic regulations.
+country's traffic regulations; `bulletin.json` / `*.avalanche-bulletin.json` for maptiles'
+avalanche bulletin and `avalanche-bulletins.json` / `*.avalanche-bulletin-sources.json` for its sources.
 A folder is read as a mapspack; a .mapszip or .mapsaar is unpacked into one first.
 `--signs` reads a skifahrer/traffic-signs `signs/` folder, whose files are named after the
 sign and country instead; `--regulations` its `regulations/` folder, one `<country>.json` each.
@@ -33,7 +34,7 @@ from referencing import Registry, Resource
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCHEMAS = ROOT / "schema" / "v1"
 NAMES = ("mapson", "servson", "mapszip", "mapspack", "maps", "sign", "sign-names", "signs-data",
-         "regulations")
+         "regulations", "avalanche-bulletin", "avalanche-bulletin-sources")
 SUFFIXES = {".mapson": "mapson", ".rikimap": "mapson", ".servson": "servson",
             ".mapszip": "mapszip-file", ".mapsaar": "mapsaar-file"}
 MAGIC = b"RKZS"
@@ -72,7 +73,12 @@ def kind_of(path):
         return "maps"
     if name == "package.json" or name.endswith(".package.json"):
         return "mapspack"
-    for kind in ("sign-names", "signs-data", "sign", "regulations"):
+    if name == "bulletin.json":
+        return "avalanche-bulletin"
+    if name == "avalanche-bulletins.json":
+        return "avalanche-bulletin-sources"
+    for kind in ("sign-names", "signs-data", "sign", "regulations", "avalanche-bulletin-sources",
+                 "avalanche-bulletin"):
         if name.endswith(f".{kind}.json"):
             return kind
     return SUFFIXES.get(path.suffix.lower(), "mapson")
