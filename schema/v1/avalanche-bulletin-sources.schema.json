@@ -102,6 +102,7 @@
                     "nve-json",
                     "meteomont-json",
                     "ukrhmc-json",
+                    "aemet-xml",
                     "topr-html",
                     "livigno-html",
                     "fmi-png"
