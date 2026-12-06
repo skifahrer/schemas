@@ -60,7 +60,14 @@
             "required": ["language", "format", "url", "status"],
             "properties": {
               "language": { "$ref": "#/$defs/language" },
-              "format": { "enum": ["caaml6-json", "caaml6-xml", "caaml5-xml", "auto"] },
+              "format": {
+                "enum": [
+                  "caaml6-json", "caaml6-xml", "caaml5-xml", "auto", "hscr-json", "sais-json", "imo-xml",
+                  "icgc-json", "sma-xml", "gopr-json", "naturvardsverket-json", "nve-json", "meteomont-json",
+                  "ukrhmc-json", "topr-html", "livigno-html", "fmi-png"
+                ],
+                "description": "The same formats as the sources' config, `auto` where told from the document."
+              },
               "url": { "type": "string", "format": "uri" },
               "status": { "enum": ["ok", "failed"] },
               "bulletins": { "type": "integer", "minimum": 0 },
@@ -185,6 +192,26 @@
               "properties": {
                 "sourceID": { "type": "string", "description": "The `id` of the source in `sources`." },
                 "stale": { "const": true, "description": "Kept from the last run because its source failed this one." }
+              }
+            },
+            "ALBINA": {
+              "type": "object",
+              "properties": {
+                "bulletinPhotos": {
+                  "type": "array",
+                  "description": "Pictures the app shows with the bulletin; a service publishing pictures alone has only these.",
+                  "items": {
+                    "type": "object",
+                    "required": ["url"],
+                    "properties": {
+                      "url": { "type": "string", "pattern": "^https://" },
+                      "copyright": { "type": "string" },
+                      "locationName": { "type": "string" },
+                      "microRegionId": { "type": "string" },
+                      "date": { "type": "string" }
+                    }
+                  }
+                }
               }
             }
           }
