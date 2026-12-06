@@ -16,6 +16,21 @@
       "description": "Every language some bulletin is written in, sorted."
     },
     "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+    "duplicates": {
+      "type": "array",
+      "description": "What the run left out as told twice: a whole bulletin, or one region of it.",
+      "items": {
+        "type": "object",
+        "required": ["bulletinID", "kept", "dropped"],
+        "additionalProperties": false,
+        "properties": {
+          "bulletinID": { "type": "string" },
+          "regionID": { "type": "string", "description": "Absent: the whole bulletin went." },
+          "kept": { "type": "string", "description": "The source whose bulletin stayed." },
+          "dropped": { "type": "string", "description": "The source whose copy went." }
+        }
+      }
+    },
     "bulletins": { "type": "array", "items": { "$ref": "#/$defs/bulletin" } }
   },
   "$defs": {
@@ -32,6 +47,7 @@
         "website": { "type": "string", "format": "uri" },
         "licence": { "type": "string" },
         "countries": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}$" } },
+        "regions": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}(-[A-Z0-9]+)*$" } },
         "status": {
           "enum": ["ok", "partial", "stale", "failed"],
           "description": "`ok` every document read; `partial` some; `stale` none, and the last run's still valid bulletins kept; `failed` none and nothing kept."

@@ -19,6 +19,29 @@
         "userAgent": { "type": "string", "minLength": 1 }
       }
     },
+    "outline": {
+      "type": "object",
+      "required": ["url"],
+      "additionalProperties": false,
+      "description": "Where `workers/avalanche/outline.py` reads every EAWS service's API.",
+      "properties": { "url": { "type": "string", "format": "uri", "pattern": "^https://" } }
+    },
+    "unsupported": {
+      "type": "array",
+      "description": "The outline's services the run cannot read yet, each waiting for a mapping to CAAML.",
+      "items": {
+        "type": "object",
+        "required": ["id", "regions", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "name": { "type": "string" },
+          "regions": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[A-Z]{2}(-[A-Z0-9]+)*$" } },
+          "api": { "type": "array", "items": { "type": "string" }, "description": "The service's API addresses, as the outline gives them." },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
     "sources": {
       "type": "array",
       "minItems": 1,
@@ -33,6 +56,12 @@
           "website": { "type": "string", "format": "uri", "pattern": "^https://" },
           "licence": { "type": "string" },
           "countries": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}$" } },
+          "regions": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[A-Z]{2}(-[A-Z0-9]+)*$" },
+            "description": "The EAWS regions the source warns for; its own bulletins win a duplicate there."
+          },
+          "from": { "enum": ["outline"], "description": "Written by `outline.py`, which replaces it on its next run." },
           "primaryLanguage": {
             "type": "string",
             "pattern": "^[a-z]{2,3}$",
@@ -51,7 +80,12 @@
                   "enum": ["caaml6-json", "caaml6-xml", "caaml5-xml"],
                   "description": "Absent: told from the document itself."
                 },
-                "url": { "type": "string", "format": "uri", "pattern": "^https://" }
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "description": "`{date}` is the run's day, YYYY-MM-DD."
+                }
               }
             }
           },
