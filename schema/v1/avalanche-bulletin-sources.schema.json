@@ -62,6 +62,17 @@
             "description": "The EAWS regions the source warns for; its own bulletins win a duplicate there."
           },
           "from": { "enum": ["outline"], "description": "Written by `outline.py`, which replaces it on its next run." },
+          "microRegions": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 },
+            "description": "What `{micro_region}` in an address takes, one document fetched for each."
+          },
+          "api": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "The outline's API addresses of the services the source reads; `watch.py` reports a change to them."
+          },
           "primaryLanguage": {
             "type": "string",
             "pattern": "^[a-z]{2,3}$",
@@ -77,8 +88,22 @@
               "properties": {
                 "language": { "type": "string", "pattern": "^[a-z]{2,3}$" },
                 "format": {
-                  "enum": ["caaml6-json", "caaml6-xml", "caaml5-xml"],
-                  "description": "Absent: told from the document itself."
+                  "enum": [
+                    "caaml6-json",
+                    "caaml6-xml",
+                    "caaml5-xml",
+                    "hscr-json",
+                    "sais-json",
+                    "imo-xml",
+                    "icgc-json",
+                    "sma-xml",
+                    "gopr-json",
+                    "naturvardsverket-json",
+                    "nve-json",
+                    "meteomont-json",
+                    "ukrhmc-json"
+                  ],
+                  "description": "Absent: told from the document itself. Past the CAAML ones, a service's own format, mapped to CAAML by maptiles' `mapped.py`."
                 },
                 "url": {
                   "type": "string",
