@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/laysets.schema.json",
+  "version": 1,
+  "id": "eaws-pictograms",
+  "name": "EAWS pictograms",
+  "assets": [
+    {
+      "name": "eaws-problem-no-distinct-avalanche-problem-grey",
+      "width": 64,
+      "height": 64,
+      "files": [
+        {
+          "file": "assets/eaws-problem-no-distinct-avalanche-problem-grey.svg",
+          "format": "svg",
+          "bytes": 1200
+        }
+      ]
+    }
+  ]
+}

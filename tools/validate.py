@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate mapson, servson, mapspack, mapszip, mapsaar, maps.json, traffic sign and regulation files against their schemas.
+"""Validate mapson, servson, mapspack, mapszip, mapsaar, laysets, maps.json, traffic sign and regulation files against their schemas.
 
     pip install jsonschema
     tools/validate.py my-maps.mapson my-servers.servson Trip.mapspack Trip.mapszip maps.json
@@ -12,8 +12,10 @@ Each file is checked against the schema its name says: by extension, or `maps.js
 `*.sign.json` for one country's traffic sign, `*.sign-names.json` for a sign's names and
 `*.signs-data.json` for the traffic signs viewer's data.json, `*.regulations.json` for a
 country's traffic regulations; `bulletin.json` / `*.avalanche-bulletin.json` for maptiles'
-avalanche bulletin and `avalanche-bulletins.json` / `*.avalanche-bulletin-sources.json` for its sources.
-A folder is read as a mapspack; a .mapszip or .mapsaar is unpacked into one first.
+avalanche bulletin and `avalanche-bulletins.json` / `*.avalanche-bulletin-sources.json` for its sources;
+`laysets.json` / `*.laysets.json` for a layer asset set's manifest.
+A folder is read as a mapspack, or a layer asset set when named `*.laysets`; a .mapszip, .mapsaar or
+.laysetsaar is unpacked into one first.
 `--signs` reads a skifahrer/traffic-signs `signs/` folder, whose files are named after the
 sign and country instead; `--regulations` its `regulations/` folder, one `<country>.json` each.
 Exits 1 when any file does not come out as expected.
@@ -46,6 +48,7 @@ NAMES = (
     "regulations",
     "avalanche-bulletin",
     "avalanche-bulletin-sources",
+    "laysets",
 )
 SUFFIXES = {
     ".mapson": "mapson",
@@ -53,6 +56,7 @@ SUFFIXES = {
     ".servson": "servson",
     ".mapszip": "mapszip-file",
     ".mapsaar": "mapsaar-file",
+    ".laysetsaar": "laysetsaar-file",
 }
 MAGIC = b"RKZS"
 CONTAINER_VERSIONS = (1, 2)
@@ -84,7 +88,7 @@ def validators(override=None):
 def kind_of(path):
     name = path.name.lower()
     if path.is_dir():
-        return "mapspack-dir"
+        return "laysets-dir" if name.endswith(".laysets") else "mapspack-dir"
     if name in ("maps.json", "maps-test.json") or name.endswith(".maps.json"):
         return "maps"
     if name == "package.json" or name.endswith(".package.json"):
@@ -93,6 +97,8 @@ def kind_of(path):
         return "avalanche-bulletin"
     if name == "avalanche-bulletins.json":
         return "avalanche-bulletin-sources"
+    if name == "laysets.json" or name.endswith(".laysets.json"):
+        return "laysets"
     for kind in ("sign-names", "signs-data", "sign", "regulations", "avalanche-bulletin-sources", "avalanche-bulletin"):
         if name.endswith(f".{kind}.json"):
             return kind
@@ -210,16 +216,50 @@ def mapspack_issues(checking, folder):
     return found
 
 
-def mapsaar_issues(checking, path):
-    """Unpacked with Apple's `aa`, which only macOS has."""
+def laysets_json_issues(validator, data, where=""):
+    """The schema, then what it can't say: no asset name twice."""
+    found = json_issues(validator, data, where)
+    if found:
+        return found
+    seen = set()
+    for asset in json.loads(data)["assets"]:
+        if asset["name"] in seen:
+            found.append(f"{where}asset {asset['name']} is named twice")
+        seen.add(asset["name"])
+    return found
+
+
+def laysets_issues(checking, folder):
+    """A layer asset set: laysets.json, and every file it names there with its size and sha256."""
+    manifest = folder / "laysets.json"
+    if not manifest.is_file():
+        return ["no laysets.json"]
+    data = manifest.read_bytes()
+    found = laysets_json_issues(checking["laysets"], data, "laysets.json ")
+    if found:
+        return found
+    for asset in json.loads(data)["assets"]:
+        for entry in asset["files"]:
+            path = folder / entry["file"]
+            if not path.is_file():
+                found.append(f"laysets.json names {entry['file']}, which is not in the set")
+                continue
+            body = path.read_bytes()
+            if len(body) != entry["bytes"] or hashlib.sha256(body).hexdigest() != entry["sha256"]:
+                found.append(f"{entry['file']}: size or sha256 differs from laysets.json")
+    return found
+
+
+def apple_archive_issues(checking, path, read):
+    """Unpacked with Apple's `aa`, which only macOS has, then read as the folder it holds."""
     tool = shutil.which("aa")
     if not tool:
-        return ["a .mapsaar is an Apple Archive: unpack it with `aa extract` and pass the folder"]
+        return [f"a {path.suffix} is an Apple Archive: unpack it with `aa extract` and pass the folder"]
     with tempfile.TemporaryDirectory() as folder:
         done = subprocess.run([tool, "extract", "-i", str(path), "-d", folder], capture_output=True, text=True)
         if done.returncode:
             return [f"not an Apple Archive: {done.stderr.strip()}"]
-        return mapspack_issues(checking, pathlib.Path(folder))
+        return read(checking, pathlib.Path(folder))
 
 
 def signs_issues(checking, folder):
@@ -276,8 +316,12 @@ def issues(checking, path):
     kind = kind_of(path)
     if kind == "mapspack-dir":
         return mapspack_issues(checking, path)
+    if kind == "laysets-dir":
+        return laysets_issues(checking, path)
     if kind == "mapsaar-file":
-        return mapsaar_issues(checking, path)
+        return apple_archive_issues(checking, path, mapspack_issues)
+    if kind == "laysetsaar-file":
+        return apple_archive_issues(checking, path, laysets_issues)
     try:
         data = path.read_bytes()
     except OSError as error:
@@ -286,6 +330,8 @@ def issues(checking, path):
         return mapszip_issues(checking, data)
     if kind == "maps":
         return catalog_issues(checking[kind], data)
+    if kind == "laysets":
+        return laysets_json_issues(checking[kind], data)
     return json_issues(checking[kind], data)
 
 

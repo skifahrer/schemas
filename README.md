@@ -19,6 +19,13 @@ A mapspack travels as one file, in either of two archives:
 | [`.mapszip`](#mapszip) | a mapspack in Riki Maps' own container, readable without unpacking | [`mapszip.schema.json`](schema/v1/mapszip.schema.json) (its manifest) |
 | [`.mapsaar`](#mapsaar) | a mapspack as an Apple Archive, which any Mac unpacks | none of its own: it is the mapspack's |
 
+And one a layer imports pictures from:
+
+| Format | What it holds | Schema |
+|---|---|---|
+| [`.laysets`](#laysets) | layer assets: pictures, each in one or more formats, as a folder | [`laysets.schema.json`](schema/v1/laysets.schema.json) (its `laysets.json`) |
+| [`.laysetsaar`](#laysetsaar) | a laysets as an Apple Archive | none of its own: it is the laysets' |
+
 And one the pipeline publishes:
 
 | | | |
@@ -363,7 +370,7 @@ Both are optional, so a file without them reads as before.
 - **`op` is not an enum.** A reader treats an `op` it does not know as false and keeps it
   through a save, so a newer layout hides the block on an older app instead of showing it. An
   unknown `mode` or `match` is invalid.
-- **`assets`** are a layer's pictures, named `[a-z0-9-]{1,40}`, each exactly one of a **file**
+- **`assets`** are a layer's pictures, named `[a-z0-9-]{1,64}`, each exactly one of a **file**
   (`file` under `assets/`, with `sha256` and `bytes`, 2 MB at most; `width` and `height` when
   known) or a **link** (`url`, `https`, which may hold `{keys}`; `offline: true` saves a
   key-free link's picture with the layer when it downloads). Names are unique in the layer: JSON
@@ -577,6 +584,72 @@ is a mapspack.
 | | |
 |---|---|
 | Media | Apple Archive (LZFSE), extension `.mapsaar`, UTI `com.rikimaps.mapsaar` |
+
+## laysets
+
+Layer assets + sets: pictures a layer takes into its [`assets`](#rules-and-pictures-in-a-layout),
+as a folder. Its `laysets.json` names each picture and the files it comes in; the files sit
+under `assets/`, one picture in as many formats as the set has (SVG, PNG, WebP…), so each reader
+takes the one it shows best.
+
+| | |
+|---|---|
+| Schema | [`schema/v1/laysets.schema.json`](schema/v1/laysets.schema.json), for `laysets.json` |
+| Example | [`examples/markers.laysets/`](examples/markers.laysets) |
+| Media | a folder, extension `.laysets`, UTI `com.rikimaps.laysets` (a package: Files shows one item) |
+| Published | maptiles' [`assets/eaws-pictograms.laysets`](https://github.com/tas9ftads9fasd08f7otadsf/sad7tfs9fnnsdfhdnsf8aosdnfladhsgfia76w4fhasdf/tree/master/assets/eaws-pictograms.laysets), the EAWS's avalanche pictograms |
+
+```
+laysets.json            the set: its id, name, credit and each picture's files
+assets/<file>           the pictures, in any formats
+```
+
+```jsonc
+{
+  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/laysets.schema.json",
+  "version": 1,
+  "id": "markers",
+  "name": "Markers",
+  "names": { "sk": "Značky" },
+  "credit": "…", "licence": "CC0-1.0", "homepage": "https://…",
+  "assets": [
+    { "name": "marker-green", "width": 24, "height": 24, "files": [
+      { "file": "assets/marker-green.svg", "format": "svg", "sha256": "…", "bytes": 168 },
+      { "file": "assets/marker-green.png", "format": "png", "scale": 3, "sha256": "…", "bytes": 432 },
+      { "file": "assets/marker-green.webp", "format": "webp", "scale": 3, "sha256": "…", "bytes": 222 }
+    ] }
+  ]
+}
+```
+
+- `id` is the folder's name without `.laysets`. Importing a set into a layer replaces the
+  layer's assets of the same names and keeps the others.
+- Each asset's `name` becomes the layer asset's name, so the rules of a layer asset's name hold
+  (`[a-z0-9-]{1,64}`), and no name is there twice: JSON Schema cannot say so, so a reader checks
+  it and refuses the set.
+- `files` are the same picture in each format, in any order: a reader takes the format it shows
+  best and skips a `format` it does not know (it is not an enum, so a
+  newer set still imports). `scale` is a bitmap's pixels per point of `width` and `height`.
+- Every file is under `assets/`, at most 2 MB like a layer asset's, and its `bytes` and `sha256`
+  must match: a reader refuses a set whose file is missing or differs, and a path that is
+  absolute or holds `..`.
+- Imported, a picture becomes a layer asset **file** (`assets/<file>`) with its `sha256` and
+  `bytes`, `width` and `height`; the layer keeps no link to the set.
+- A set is read from a folder, from a [`.laysetsaar`](#laysetsaar), or over `https`: the address
+  of the folder or of its `laysets.json`, each file then fetched beside it.
+- A reader refuses a `version` newer than it knows.
+
+## laysetsaar
+
+Layer assets + sets + aar: a laysets folder as a compressed
+[Apple Archive](https://developer.apple.com/documentation/applearchive), one file to send. Any Mac
+packs it with `aa archive -d markers.laysets -o markers.laysetsaar` and unpacks it with `aa
+extract -i markers.laysetsaar -d markers.laysets`. It has no schema of its own: what comes out is
+a laysets.
+
+| | |
+|---|---|
+| Media | Apple Archive (LZFSE), extension `.laysetsaar`, UTI `com.rikimaps.laysetsaar` |
 
 ## maps.json
 
@@ -844,10 +917,11 @@ tools/validate.py my-map.mapson my-servers.servson my-map.mapszip maps.json
 Each file is checked against the schema its name says: its extension, `maps.json` or
 `*.maps.json` for the catalog, `package.json` or `*.package.json` for a mapspack manifest,
 `*.sign.json`, `*.sign-names.json` and `*.signs-data.json` for traffic sign files,
-`*.regulations.json` for a country's regulations. A
-folder is read as a mapspack. A mapszip is read as a container (magic, version, sizes, every
+`*.regulations.json` for a country's regulations, `laysets.json` or `*.laysets.json` for a layer
+asset set. A folder is read as a mapspack, or as a laysets when named `*.laysets`, every file
+its `laysets.json` names checked by size and sha256. A mapszip is read as a container (magic, version, sizes, every
 entry's sha256) and then as the mapspack it holds; packed entries need `pip install pyliblzfse`.
-A `.mapsaar` is unpacked with `aa`, so only on a Mac.
+A `.mapsaar` or `.laysetsaar` is unpacked with `aa`, so only on a Mac.
 
 Any 2020-12 validator works, for example Ajv: `new Ajv2020().compile(schema)` from
 `ajv/dist/2020`. For servson, mapspack and maps.json, `addSchema(mapson)` first: they `$ref` its

@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/laysets.schema.json",
+  "title": "laysets v1 laysets.json",
+  "description": "The `laysets.json` of a layer asset set: pictures a layer imports into its `assets`, each in one or more formats under `assets/`. A .laysetsaar carries the folder; README.md describes both.",
+  "type": "object",
+  "required": [
+    "version",
+    "id",
+    "name",
+    "assets"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "The schema the file follows: this schema's $id."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1,
+      "description": "Readers refuse a version newer than theirs."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{1,64}$",
+      "description": "The set's id, the folder's name without `.laysets`."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "The set's name in English."
+    },
+    "names": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "description": "The name in other languages, by BCP 47 language tag."
+    },
+    "credit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "description": "Whom the pictures come from, shown with the layer's attribution."
+    },
+    "licence": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "The pictures' licence, as their author states it."
+    },
+    "homepage": {
+      "type": "string",
+      "pattern": "^https://.+",
+      "description": "Where the pictures come from."
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/asset"
+      },
+      "description": "Each picture of the set. Names are unique in the set; JSON Schema cannot say so, so a reader checks it and refuses the set."
+    }
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "required": [
+        "name",
+        "files"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "mapson.schema.json#/$defs/assetName",
+          "description": "The layer asset's name once imported: `asset:<name>` names it."
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The picture's width at scale 1, in points."
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The picture's height at scale 1, in points."
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/file"
+          },
+          "description": "The same picture in each format the set has; a reader takes the first it can show."
+        }
+      }
+    },
+    "file": {
+      "type": "object",
+      "required": [
+        "file",
+        "format",
+        "sha256",
+        "bytes"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^assets/[^/\\\\.][^/\\\\]*$",
+          "description": "The picture under the set's `assets/`."
+        },
+        "format": {
+          "type": "string",
+          "pattern": "^[a-z0-9]{1,10}$",
+          "description": "`svg`, `png`, `webp` or `jpeg`. Not an enum: a reader skips a format it does not know, so a newer set still imports."
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 4,
+          "description": "Pixels per point of a bitmap; 1 when absent. An `svg` has none."
+        },
+        "sha256": {
+          "$ref": "mapson.schema.json#/$defs/sha256Hex",
+          "description": "Of the file's bytes."
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2097152,
+          "description": "The file's size, 2 MB at most, as a layer asset's."
+        }
+      }
+    }
+  }
+}
