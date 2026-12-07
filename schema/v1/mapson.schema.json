@@ -942,7 +942,7 @@
       }
     },
     "sha256Hex": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
-    "assetName": { "type": "string", "pattern": "^[a-z0-9-]{1,40}$" },
+    "assetName": { "type": "string", "pattern": "^[a-z0-9-]{1,64}$" },
     "layerAsset": {
       "type": "object",
       "required": ["name"],

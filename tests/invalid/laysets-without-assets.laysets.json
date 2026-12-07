@@ -1,0 +1,7 @@
+{
+  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/laysets.schema.json",
+  "version": 1,
+  "id": "eaws-pictograms",
+  "name": "EAWS pictograms",
+  "assets": []
+}

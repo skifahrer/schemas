@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/laysets.schema.json",
+  "version": 1,
+  "id": "markers",
+  "name": "Markers",
+  "names": {
+    "sk": "Značky"
+  },
+  "credit": "skifahrer/schemas example",
+  "licence": "CC0-1.0",
+  "assets": [
+    {
+      "name": "marker-green",
+      "width": 24,
+      "height": 24,
+      "files": [
+        {
+          "file": "assets/marker-green.svg",
+          "format": "svg",
+          "sha256": "b97d665d37cc98e6542f2a0ae16e2c2a11073012ebb7f748ba226064bed168cc",
+          "bytes": 168
+        },
+        {
+          "file": "assets/marker-green.png",
+          "format": "png",
+          "scale": 3,
+          "sha256": "88124dced2d2fb64daa1c0bae038fa75fd286ebc2fcf828682cc5fc32c9d82b9",
+          "bytes": 432
+        },
+        {
+          "file": "assets/marker-green.webp",
+          "format": "webp",
+          "scale": 3,
+          "sha256": "36da47b0e01ea5a98bf8aadbd728a0bf2a9a3f2b49fe97a5ae88a646a8aa92d9",
+          "bytes": 222
+        }
+      ]
+    },
+    {
+      "name": "marker-red",
+      "width": 24,
+      "height": 24,
+      "files": [
+        {
+          "file": "assets/marker-red.svg",
+          "format": "svg",
+          "sha256": "0758585076ceae82b36126c24b0bda2554a2856e744b7478f2bdbd53ca283c3b",
+          "bytes": 168
+        },
+        {
+          "file": "assets/marker-red.png",
+          "format": "png",
+          "scale": 3,
+          "sha256": "aded4e4662841a201f32645b62278d7ed9a90f2b44562daeed0de1334e4cfe57",
+          "bytes": 430
+        },
+        {
+          "file": "assets/marker-red.webp",
+          "format": "webp",
+          "scale": 3,
+          "sha256": "6542e50d7356d2094b81297c42944326b154ad843ca3c66d49601a9d27af463b",
+          "bytes": 222
+        }
+      ]
+    }
+  ]
+}
