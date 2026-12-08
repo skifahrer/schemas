@@ -417,6 +417,8 @@ can be coloured and described by rows from another: districts by their election 
   empty. A link reads one step: the other layer's own links are not followed.
 - **The other layer** is any layer with keys: a file, an API answer, Esri features, other shapes.
   It may be switched off (`isEnabled: false`) and is still read: a table only read, never drawn.
+  An API layer whose `latitudeKey`, `longitudeKey` and `positionKey` are all empty, or a `files`
+  layer of `.csv` or `.json` rows, has rows but no places: nothing is drawn, and links read it.
 - **`tintBy`** colours points, lines and areas by a key, own or linked: `byValue` (`values`, a
   value compared without regard to case → `#RRGGBB`) or `ranges` (`steps`, each from its `from` up
   to the next, ascending). `otherwise` colours the rest; absent, the layer's own colour.
