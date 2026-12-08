@@ -21,6 +21,12 @@
           "bytes": 1024
         }
       },
+      "featureValueTints": {
+        "Green": "#2E8B47",
+        "Blue": "#2F6FE4",
+        "": "#B8B8BD"
+      },
+      "tintKey": "",
       "links": [
         {
           "id": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B11",
@@ -41,14 +47,11 @@
           "key": "code",
           "otherKey": "district",
           "match": "ignoringCase",
-          "several": "first"
+          "several": "first",
+          "sortKey": "votes",
+          "sortOrder": "descending"
         }
       ],
-      "tintBy": {
-        "key": "x",
-        "mode": "gradient",
-        "values": {}
-      },
       "details": {
         "header": {
           "title": "{name}"
@@ -88,28 +91,18 @@
                 }
               },
               {
-                "kind": "linkedTable",
+                "kind": "rows",
                 "link": "candidates",
-                "title": "Candidates",
-                "columns": [
-                  {
-                    "title": "Party",
-                    "value": "{party}"
-                  },
-                  {
-                    "title": "Votes",
-                    "value": "{votes}",
-                    "align": "trailing"
-                  },
-                  {
-                    "value": "{share} %",
-                    "align": "trailing"
-                  }
-                ],
-                "sortKey": "votes",
-                "sortOrder": "descending",
+                "look": "sideBySide",
                 "shownRows": 3,
-                "hidesWhenEmpty": true
+                "hidesEmpty": true,
+                "rows": [
+                  {
+                    "id": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B41",
+                    "title": "{party}",
+                    "value": "{votes} · {share} %"
+                  }
+                ]
               }
             ]
           }

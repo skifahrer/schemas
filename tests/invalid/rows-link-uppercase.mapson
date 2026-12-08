@@ -21,13 +21,37 @@
           "bytes": 1024
         }
       },
-      "tintBy": {
-        "key": "party",
-        "mode": "byValue",
-        "values": {
-          "Green": "#2E8B47"
-        }
+      "featureValueTints": {
+        "Green": "#2E8B47",
+        "Blue": "#2F6FE4",
+        "": "#B8B8BD"
       },
+      "tintKey": "@results.winner",
+      "links": [
+        {
+          "id": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B11",
+          "name": "results",
+          "title": "Results 2026",
+          "titleTranslations": {
+            "sk": "Výsledky 2026"
+          },
+          "layerID": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B02",
+          "key": "code",
+          "otherKey": "district_code",
+          "match": "number"
+        },
+        {
+          "id": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B12",
+          "name": "candidates",
+          "layerID": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B03",
+          "key": "code",
+          "otherKey": "district",
+          "match": "ignoringCase",
+          "several": "first",
+          "sortKey": "votes",
+          "sortOrder": "descending"
+        }
+      ],
       "details": {
         "header": {
           "title": "{name}"
@@ -67,28 +91,18 @@
                 }
               },
               {
-                "kind": "linkedTable",
-                "link": "candidates",
-                "title": "Candidates",
-                "columns": [
-                  {
-                    "title": "Party",
-                    "value": "{party}"
-                  },
-                  {
-                    "title": "Votes",
-                    "value": "{votes}",
-                    "align": "trailing"
-                  },
-                  {
-                    "value": "{share} %",
-                    "align": "trailing"
-                  }
-                ],
-                "sortKey": "votes",
-                "sortOrder": "descending",
+                "kind": "rows",
+                "link": "Candidates",
+                "look": "sideBySide",
                 "shownRows": 3,
-                "hidesWhenEmpty": true
+                "hidesEmpty": true,
+                "rows": [
+                  {
+                    "id": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B41",
+                    "title": "{party}",
+                    "value": "{votes} · {share} %"
+                  }
+                ]
               }
             ]
           }
