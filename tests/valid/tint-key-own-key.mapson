@@ -21,39 +21,6 @@
           "bytes": 1024
         }
       },
-      "links": [
-        {
-          "id": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B11",
-          "name": "results",
-          "title": "Results 2026",
-          "titleTranslations": {
-            "sk": "Výsledky 2026"
-          },
-          "layerID": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B02",
-          "key": "code",
-          "otherKey": "district_code",
-          "match": "number"
-        },
-        {
-          "id": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B12",
-          "name": "candidates",
-          "layerID": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B03",
-          "key": "code",
-          "otherKey": "district",
-          "match": "ignoringCase",
-          "several": "first"
-        }
-      ],
-      "tintBy": {
-        "key": "@results.winner",
-        "mode": "byValue",
-        "values": {
-          "Green": "#2E8B47",
-          "Blue": "#2F6FE4"
-        },
-        "otherwise": "#56606B",
-        "noRow": "grey"
-      },
       "details": {
         "header": {
           "title": "{name}"
@@ -91,20 +58,14 @@
                     }
                   ]
                 }
-              },
-              {
-                "kind": "linkedTable",
-                "link": "candidates",
-                "title": "Candidates",
-                "columns": [],
-                "sortKey": "votes",
-                "sortOrder": "descending",
-                "shownRows": 3,
-                "hidesWhenEmpty": true
               }
             ]
           }
         ]
+      },
+      "tintKey": "party",
+      "featureValueTints": {
+        "Green": "#2E8B47"
       }
     },
     {
