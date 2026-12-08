@@ -348,6 +348,12 @@
         "connectivity": { "$ref": "#/$defs/layerConnectivity" },
         "apiReading": { "$ref": "#/$defs/apiReading" },
         "details": { "$ref": "#/$defs/layerDetails" },
+        "links": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/layerLink" },
+          "description": "Other layers of the map this one reads by a key both share; their keys read as `@<name>.<key>`. Names are unique in the layer; JSON Schema cannot say so, so a reader keeps the first of a repeated name."
+        },
+        "tintBy": { "$ref": "#/$defs/tintBy" },
         "assets": {
           "type": "array",
           "items": { "$ref": "#/$defs/layerAsset" },
@@ -378,6 +384,100 @@
         "shownValues": { "$ref": "#/$defs/shownValues" },
         "phoneTracks": { "$ref": "#/$defs/phoneTrackSource" },
         "deviceData": { "$ref": "#/$defs/deviceDataSource" }
+      }
+    },
+
+    "linkName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,31}$",
+      "description": "What a link's keys start with: `results` makes `@results.turnout`."
+    },
+    "hexColour": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "layerLink": {
+      "type": "object",
+      "required": ["id", "name", "layerID", "key", "otherKey"],
+      "description": "This layer reads the rows of another layer of the same map whose `otherKey` equals its own `key`.",
+      "properties": {
+        "id": { "$ref": "#/$defs/uuid" },
+        "name": { "$ref": "#/$defs/linkName" },
+        "title": { "type": "string", "description": "What the editor calls the link; absent: the other layer's name." },
+        "titleTranslations": { "$ref": "#/$defs/translations" },
+        "layerID": { "$ref": "#/$defs/uuid", "description": "The other layer, in this map's `stack`. Missing, or this layer itself: every linked key reads as empty." },
+        "key": { "type": "string", "minLength": 1, "description": "This layer's key." },
+        "otherKey": { "type": "string", "minLength": 1, "description": "The other layer's key." },
+        "match": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Known: `exact` (the default), `ignoringCase`, `number` (`007` matches `7`). Not an enum: a reader matches nothing on one it does not know and keeps it through a save."
+        },
+        "several": {
+          "type": "string",
+          "minLength": 1,
+          "description": "When several rows match. Known: `first` (the default), `count`, `sum`, `average`, `min`, `max`, `list` (values joined by `, `). Number ways read text keys from the first row. A reader reads one it does not know as `first`."
+        }
+      }
+    },
+    "tintBy": {
+      "type": "object",
+      "required": ["key", "mode"],
+      "description": "Colours a layer's points, lines and areas by a key, its own or a linked one. Absent: `tintHex`, `featureValueTints` and the API layer's keys as before.",
+      "properties": {
+        "key": { "type": "string", "minLength": 1, "description": "A key, `party` or `@results.winner`." },
+        "mode": { "type": "string", "enum": ["byValue", "ranges"] },
+        "values": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/hexColour" },
+          "description": "`byValue`: a value, compared as text without regard to case, → its colour."
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["from", "hex"],
+            "properties": { "from": { "type": "number" }, "hex": { "$ref": "#/$defs/hexColour" } }
+          },
+          "description": "`ranges`: from each `from` up to the next, ascending. A number under the first, or not a number, takes `otherwise`."
+        },
+        "otherwise": { "$ref": "#/$defs/hexColour", "description": "Any other value. Absent: the layer's own colour." },
+        "noRow": {
+          "type": "string",
+          "enum": ["grey", "hide", "keep"],
+          "description": "A shape whose linked key has no row to read: drawn grey, not drawn, or in the layer's own colour. Absent: `grey`. Ignored for a key of the layer's own."
+        }
+      },
+      "allOf": [
+        { "if": { "properties": { "mode": { "const": "byValue" } } }, "then": { "required": ["values"] } },
+        { "if": { "properties": { "mode": { "const": "ranges" } } }, "then": { "required": ["steps"] } }
+      ]
+    },
+    "linkedTable": {
+      "type": "object",
+      "required": ["link", "columns"],
+      "description": "Every row a link matched, as a table.",
+      "properties": {
+        "link": { "$ref": "#/$defs/linkName", "description": "A link of this layer, by `name`. Not one: the block is skipped." },
+        "title": { "type": "string" },
+        "titleTranslations": { "$ref": "#/$defs/translations" },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["value"],
+            "properties": {
+              "title": { "type": "string" },
+              "titleTranslations": { "$ref": "#/$defs/translations" },
+              "value": { "type": "string", "description": "A template of the row's own keys: `{votes}`, `{share} %`; `{rank}` is its place after sorting." },
+              "align": { "type": "string", "enum": ["leading", "trailing"] }
+            }
+          }
+        },
+        "sortKey": { "type": "string", "description": "A key of the rows; absent: as read." },
+        "sortOrder": { "type": "string", "enum": ["ascending", "descending"] },
+        "shownRows": { "type": "integer", "minimum": 1, "maximum": 50, "description": "Rows before Show all. Absent: 5." },
+        "hidesWhenEmpty": { "type": "boolean", "description": "No row matched: the block is left out instead of saying so." }
       }
     },
 
@@ -806,7 +906,7 @@
       "required": ["kind"],
       "description": "One block of a section. A reader skips a `kind` it does not know and keeps it through a save.",
       "properties": {
-        "kind": { "type": "string", "description": "Known: `connectionCard`, `weatherCard`, `avalancheCard`, `rows`, `button`, `text`, `image`, `app`." },
+        "kind": { "type": "string", "description": "Known: `connectionCard`, `weatherCard`, `avalancheCard`, `rows`, `button`, `text`, `image`, `linkedTable`, `app`." },
         "id": { "$ref": "#/$defs/uuid" },
         "showWhen": { "$ref": "#/$defs/detailShowWhen" }
       },
@@ -819,6 +919,7 @@
           "then": { "required": ["button"], "properties": { "button": { "$ref": "#/$defs/detailButton" } } } },
         { "if": { "properties": { "kind": { "const": "text" } } }, "then": { "$ref": "#/$defs/detailText" } },
         { "if": { "properties": { "kind": { "const": "image" } } }, "then": { "$ref": "#/$defs/detailImage" } },
+        { "if": { "properties": { "kind": { "const": "linkedTable" } } }, "then": { "$ref": "#/$defs/linkedTable" } },
         { "if": { "properties": { "kind": { "const": "app" } } }, "then": { "$ref": "#/$defs/detailAppPart" } }
       ]
     },

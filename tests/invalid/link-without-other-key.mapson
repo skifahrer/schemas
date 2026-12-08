@@ -1,0 +1,156 @@
+{
+  "id": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B00",
+  "name": "Elections",
+  "isBuiltIn": false,
+  "drawsRegions": false,
+  "isOnlineOnly": false,
+  "styles": [],
+  "stack": [
+    {
+      "id": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B01",
+      "name": "Districts",
+      "symbol": "map",
+      "role": "overlay",
+      "opacity": 1,
+      "isEnabled": true,
+      "source": {
+        "files": {
+          "paths": [
+            "districts.geojson"
+          ],
+          "bytes": 1024
+        }
+      },
+      "links": [
+        {
+          "id": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B11",
+          "name": "results",
+          "title": "Results 2026",
+          "titleTranslations": {
+            "sk": "Výsledky 2026"
+          },
+          "layerID": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B02",
+          "key": "code",
+          "match": "number"
+        },
+        {
+          "id": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B12",
+          "name": "candidates",
+          "layerID": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B03",
+          "key": "code",
+          "otherKey": "district",
+          "match": "ignoringCase",
+          "several": "first"
+        }
+      ],
+      "tintBy": {
+        "key": "@results.winner",
+        "mode": "byValue",
+        "values": {
+          "Green": "#2E8B47",
+          "Blue": "#2F6FE4"
+        },
+        "otherwise": "#56606B",
+        "noRow": "grey"
+      },
+      "details": {
+        "header": {
+          "title": "{name}"
+        },
+        "sections": [
+          {
+            "id": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B21",
+            "title": "Results 2026",
+            "blocks": [
+              {
+                "kind": "rows",
+                "rows": [
+                  {
+                    "id": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B31",
+                    "title": "Winner",
+                    "value": "@results.winner"
+                  },
+                  {
+                    "id": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B32",
+                    "title": "Turnout",
+                    "value": "{@results.turnout} %"
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "value": "Counted {@results.counted} %",
+                "showWhen": {
+                  "mode": "show",
+                  "rules": [
+                    {
+                      "key": "@results.counted",
+                      "op": "lessThan",
+                      "value": "100"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "linkedTable",
+                "link": "candidates",
+                "title": "Candidates",
+                "columns": [
+                  {
+                    "title": "Party",
+                    "value": "{party}"
+                  },
+                  {
+                    "title": "Votes",
+                    "value": "{votes}",
+                    "align": "trailing"
+                  },
+                  {
+                    "value": "{share} %",
+                    "align": "trailing"
+                  }
+                ],
+                "sortKey": "votes",
+                "sortOrder": "descending",
+                "shownRows": 3,
+                "hidesWhenEmpty": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B02",
+      "name": "Results",
+      "symbol": "map",
+      "role": "overlay",
+      "opacity": 1,
+      "isEnabled": false,
+      "source": {
+        "files": {
+          "paths": [
+            "results.geojson"
+          ],
+          "bytes": 1024
+        }
+      }
+    },
+    {
+      "id": "7E1B3C55-1A2D-4E8F-9B0C-2D4E6F8A1B03",
+      "name": "Candidates",
+      "symbol": "map",
+      "role": "overlay",
+      "opacity": 1,
+      "isEnabled": false,
+      "source": {
+        "files": {
+          "paths": [
+            "candidates.geojson"
+          ],
+          "bytes": 1024
+        }
+      }
+    }
+  ]
+}
