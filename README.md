@@ -383,6 +383,52 @@ Both are optional, so a file without them reads as before.
 - A mapspack lists a layer's asset files among its `files` as `assets/<layerID>/<file>`, and a
   reader puts each back as the layer's `assets/<file>`.
 
+### Layers that read each other
+
+A layer's `links` read other layers of the same map by a key both share, so shapes from one file
+can be coloured and described by rows from another: districts by their election results.
+
+```jsonc
+"links": [
+  { "id": "…", "name": "results", "title": "Results 2026", "layerID": "<Results layer id>",
+    "key": "code", "otherKey": "district_code", "match": "number" },
+  { "id": "…", "name": "candidates", "layerID": "<Candidates layer id>",
+    "key": "code", "otherKey": "district", "match": "ignoringCase", "several": "first" }
+],
+"tintBy": { "key": "@results.winner", "mode": "byValue",
+            "values": { "Green": "#2E8B47", "Blue": "#2F6FE4" }, "otherwise": "#56606B", "noRow": "grey" },
+"details": { "sections": [ { "id": "…", "title": "Results 2026", "blocks": [
+  { "kind": "rows", "rows": [ { "id": "…", "title": "Turnout", "value": "{@results.turnout} %" } ] },
+  { "kind": "linkedTable", "link": "candidates", "sortKey": "votes", "sortOrder": "descending",
+    "columns": [ { "title": "Party", "value": "{party}" },
+                 { "title": "Votes", "value": "{votes}", "align": "trailing" } ] } ] } ] }
+```
+
+- **A link** reads the rows of `layerID` whose `otherKey` equals this layer's `key`. `match` is
+  `exact` (the default), `ignoringCase` or `number` (`007` matches `7`). `several` says what a
+  key reads when several rows match: `first` (the default), `count`, `sum`, `average`, `min`,
+  `max` or `list` (values joined by `, `); the number ways read text keys from the first row.
+  Neither is an enum: a reader matches nothing on a `match` it does not know, reads an unknown
+  `several` as `first`, and keeps both through a save.
+- **A linked key** is `@<name>.<key>`, wherever a key is read: a template (`{@results.turnout}`),
+  a row's `value`, a rule's `key`, a picture's `byValue.key`, `tintBy.key`. `name` is
+  `[a-z][a-z0-9_]{0,31}` and unique in the layer (the reader keeps the first). A shape with no
+  matching row, a missing `layerID`, or a link to the layer itself, reads every linked key as
+  empty. A link reads one step: the other layer's own links are not followed.
+- **The other layer** is any layer with keys: a file, an API answer, Esri features, other shapes.
+  It may be switched off (`isEnabled: false`) and is still read: a table only read, never drawn.
+- **`tintBy`** colours points, lines and areas by a key, own or linked: `byValue` (`values`, a
+  value compared without regard to case → `#RRGGBB`) or `ranges` (`steps`, each from its `from` up
+  to the next, ascending). `otherwise` colours the rest; absent, the layer's own colour.
+  `noRow` is for a linked key without a row: `grey` (the default), `hide` or `keep` the layer's
+  colour. Absent, `tintHex`, `featureValueTints` and an API layer's keys colour it as before.
+- **`linkedTable`** is a Details block: every row the link `link` matched, in up to four
+  `columns`, each a template of the row's own keys (`{rank}` is its place after sorting).
+  `sortKey` and `sortOrder` sort it, `shownRows` (1–50, default 5) come before Show all, and
+  `hidesWhenEmpty` leaves the block out when no row matched. It counts toward a layout's 10.
+- A map whose layer has `links` or `tintBy` raises `minimumVersion.app` to the first release
+  that reads them, so an older app warns instead of drawing it uncoloured.
+
 ### Several maps
 
 A file with `maps` is a collection. Each entry is a whole map, exactly as it would be written
