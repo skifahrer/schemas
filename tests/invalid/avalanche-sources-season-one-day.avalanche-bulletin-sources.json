@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin-sources.schema.json",
+  "sources": [
+    {
+      "id": "ua-ukrhmc",
+      "primaryLanguage": "en",
+      "bulletins": [
+        {
+          "language": "en",
+          "format": "ukrhmc-json",
+          "url": "https://www.meteo.gov.ua/en/_attns-snigo.json"
+        }
+      ],
+      "season": [
+        "11-01"
+      ]
+    }
+  ]
+}

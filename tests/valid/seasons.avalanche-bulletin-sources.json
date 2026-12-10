@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin-sources.schema.json",
+  "settings": {
+    "retries": 3,
+    "season": [
+      "11-01",
+      "05-31"
+    ]
+  },
+  "sources": [
+    {
+      "id": "ua-ukrhmc",
+      "primaryLanguage": "en",
+      "bulletins": [
+        {
+          "language": "en",
+          "format": "ukrhmc-json",
+          "url": "https://www.meteo.gov.ua/en/_attns-snigo.json"
+        }
+      ]
+    },
+    {
+      "id": "nz-msc",
+      "primaryLanguage": "en",
+      "season": [
+        "06-01",
+        "10-31"
+      ],
+      "bulletins": [
+        {
+          "language": "en",
+          "url": "https://avalanche.test/nz.json"
+        }
+      ]
+    }
+  ]
+}

@@ -49,8 +49,12 @@
         "countries": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}$" } },
         "regions": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}(-[A-Z0-9]+)*$" } },
         "status": {
-          "enum": ["ok", "partial", "stale", "failed"],
-          "description": "`ok` every document read; `partial` some; `stale` none, and the last run's still valid bulletins kept; `failed` none and nothing kept."
+          "enum": ["ok", "partial", "stale", "out-of-season", "failed"],
+          "description": "`ok` every document read; `partial` some; `stale` none, and the last run's still valid bulletins kept; `out-of-season` none, outside the source's season or with nothing published (404, or an answer without bulletins); `failed` none and nothing kept."
+        },
+        "staleSince": {
+          "$ref": "#/$defs/time",
+          "description": "Within its season, when the source's newest bulletin was published, if over 7 days ago: its feed stands still."
         },
         "languages": { "type": "array", "items": { "$ref": "#/$defs/language" }, "description": "The languages read this run." },
         "documents": {

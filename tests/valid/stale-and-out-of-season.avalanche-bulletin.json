@@ -1,0 +1,40 @@
+{
+  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+  "version": 1,
+  "generatedAt": "2026-12-10T16:15:00Z",
+  "languages": [],
+  "sources": [
+    {
+      "id": "ua-ukrhmc",
+      "status": "ok",
+      "staleSince": "2024-12-23T11:00:00Z",
+      "languages": [
+        "en"
+      ],
+      "documents": [
+        {
+          "language": "en",
+          "format": "ukrhmc-json",
+          "url": "https://www.meteo.gov.ua/en/_attns-snigo.json",
+          "status": "ok",
+          "bulletins": 5
+        }
+      ]
+    },
+    {
+      "id": "es-aemet",
+      "status": "out-of-season",
+      "languages": [],
+      "documents": [
+        {
+          "language": "es",
+          "format": "aemet-xml",
+          "url": "https://www.aemet.es/xml/montana/p18tarn1.xml",
+          "status": "failed",
+          "error": "no bulletins in the document"
+        }
+      ]
+    }
+  ],
+  "bulletins": []
+}
