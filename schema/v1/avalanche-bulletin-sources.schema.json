@@ -16,7 +16,8 @@
         "timeoutSeconds": { "type": "number", "exclusiveMinimum": 0 },
         "retries": { "type": "integer", "minimum": 1 },
         "retryDelaySeconds": { "type": "number", "minimum": 0 },
-        "userAgent": { "type": "string", "minLength": 1 }
+        "userAgent": { "type": "string", "minLength": 1 },
+        "season": { "$ref": "#/$defs/season", "description": "Every source's season where its own names none; absent, all year." }
       }
     },
     "outline": {
@@ -122,9 +123,19 @@
             "type": "string",
             "pattern": "^https://.*\\{language\\}",
             "description": "A JSON table of region names by id, `{language}` replaced; for documents that name no region (CAAML v5)."
-          }
+          },
+          "season": { "$ref": "#/$defs/season", "description": "The source's own season, over the settings' one." }
         }
       }
+    }
+  },
+  "$defs": {
+    "season": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "string", "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
+      "description": "The first and last day of the winter the service warns in, `MM-DD`; a first day after the last runs over New Year, as in the north."
     }
   }
 }

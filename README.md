@@ -809,7 +809,7 @@ each source's documents, one per language, in CAAML v5 XML, v6 XML or v6 JSON.
 | | |
 |---|---|
 | Schema | [`schema/v1/avalanche-bulletin.schema.json`](schema/v1/avalanche-bulletin.schema.json) |
-| Examples | [`tests/valid/two-sources.avalanche-bulletin.json`](tests/valid/two-sources.avalanche-bulletin.json), [`tests/valid/maptiles.avalanche-bulletin-sources.json`](tests/valid/maptiles.avalanche-bulletin-sources.json) |
+| Examples | [`tests/valid/two-sources.avalanche-bulletin.json`](tests/valid/two-sources.avalanche-bulletin.json), [`tests/valid/stale-and-out-of-season.avalanche-bulletin.json`](tests/valid/stale-and-out-of-season.avalanche-bulletin.json), [`tests/valid/maptiles.avalanche-bulletin-sources.json`](tests/valid/maptiles.avalanche-bulletin-sources.json), [`tests/valid/seasons.avalanche-bulletin-sources.json`](tests/valid/seasons.avalanche-bulletin-sources.json) |
 | Media | UTF-8 JSON |
 
 It is a CAAML v6 bulletin collection, so any v6 reader takes it as it is:
@@ -833,7 +833,13 @@ It is a CAAML v6 bulletin collection, so any v6 reader takes it as it is:
 ```
 
 - A source's `status`: `ok`, `partial` (some languages failed), `stale` (all failed; the last
-  run's bulletins still valid are kept, each with `customData.RIKI.stale`), `failed`.
+  run's bulletins still valid are kept, each with `customData.RIKI.stale`), `out-of-season` (all
+  failed outside the source's season, or with nothing published: a 404, or an answer without
+  bulletins), `failed`.
+- `staleSince`: within its season, when a source's newest bulletin was published, once that is
+  over 7 days ago; its feed stands still even though it answers.
+- The sources' `season` (`["11-01", "05-31"]`, `MM-DD`) is in `settings` for every source and on
+  a source for its own; a first day after the last runs over New Year. Absent, it is all year.
 - `translations.<lang>` holds the texts, `tendency`, region names by id and each problem's
   `comment` in the order of `avalancheProblems`.
 
