@@ -69,7 +69,7 @@
                   "caaml6-json", "caaml6-xml", "caaml5-xml", "auto", "hscr-json", "sais-json", "imo-xml",
                   "icgc-json", "sma-xml", "gopr-json", "naturvardsverket-json", "nve-json", "meteomont-json",
                   "ukrhmc-json", "aemet-xml", "topr-html", "livigno-html", "fmi-png",
-                  "nac-json"
+                  "nac-json", "nzaa-json"
                 ],
                 "description": "The same formats as the sources' config, `auto` where told from the document."
               },
