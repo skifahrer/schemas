@@ -106,7 +106,8 @@
                     "aemet-xml",
                     "topr-html",
                     "livigno-html",
-                    "fmi-png"
+                    "fmi-png",
+                    "nac-json"
                   ],
                   "description": "Absent: told from the document itself. Past the CAAML ones, a service's own format, mapped to CAAML by maptiles' `mapped.py`, or its web page or picture, by `pages.py`."
                 },
